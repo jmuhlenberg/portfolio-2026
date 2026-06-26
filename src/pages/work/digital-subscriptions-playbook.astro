@@ -1,0 +1,317 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Digital Subscriptions Playbook — JWM" activePage="work">
+
+  <div class="case-block grid-overlay">
+
+    <div class="case-header">
+      <div>
+        <p class="case-eyebrow">Enablement · Knowledge management</p>
+        <h1 class="case-title">Digital Subscriptions <em>Playbook</em></h1>
+        <p class="case-subtitle">From tribal knowledge to a field guide</p>
+        <p class="case-summary">Most SE teams carry deep, unwritten knowledge about the verticals they sell into. Nobody documents it. Nobody has to — until the next person walks into the same deal blind. I was assigned to change that for digital subscriptions. What came back was a 10-part field guide covering discovery, architecture, objection handling, competitive positioning, and deal progression — built from scratch in two months.</p>
+      </div>
+      <div class="case-meta">
+        <div class="meta-item">
+          <p class="meta-label">Type</p>
+          <p class="meta-value"><strong>Internal enablement</strong></p>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <p class="meta-label">Timeline</p>
+          <p class="meta-value"><strong>~2 months</strong> (Q2 2026)</p>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <p class="meta-label">My scope</p>
+          <p class="meta-value">Research · Solutioning · Writing · Six iterations</p>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <p class="meta-label">Status</p>
+          <p class="meta-value status-live">v6 shipped May 28 — in active use</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <nav class="case-nav">
+        <span class="case-nav-item">The brief</span>
+        <span class="case-nav-item">The challenge</span>
+        <span class="case-nav-item">The process</span>
+        <span class="case-nav-item">What it covers</span>
+        <span class="case-nav-item">The result</span>
+        <span class="case-nav-item">What this represents</span>
+      </nav>
+
+      <div class="case-content">
+
+        <!-- THE BRIEF -->
+        <div class="content-section">
+          <p class="content-label">The brief</p>
+          <p class="prose">My manager assigned this as a Q2 project: build a playbook for digital subscription deals. There was no starting document, no prior version, no template. The vertical had real complexity — access control architecture, EAP-status features, hybrid physical-digital merchant models — and the team's knowledge of it lived entirely in the heads of the SEs who had worked those deals. The deliverable was a field guide the full SE team could actually use.</p>
+        </div>
+
+        <!-- THE CHALLENGE -->
+        <div class="content-section">
+          <p class="content-label">The challenge</p>
+          <p class="prose">Digital subscriptions aren't a single problem. A merchant selling connected fitness hardware has different architecture requirements than a content platform gating articles behind a paywall, which is different again from a VIP membership program delivering perks to physical subscribers. The playbook had to be specific enough to be useful and broad enough to cover the range. It also had to explain two features — Entitlements and Programs — that are both in Early Adopter status, which means every section touching them required nuance around EAP risk, implementation readiness, and how to qualify a merchant before committing SE time.</p>
+        </div>
+
+        <!-- THE PROCESS -->
+        <div class="content-section">
+          <p class="content-label">The process</p>
+          <p class="prose">I started with the solutioning layer: the eight merchant scenarios, the discovery questions, the feature deep-dives, and the architecture decision trees. The raw material came from Recharge's own documentation, call transcripts from a colleague who had prior experience with digital subscription merchants, and my own pattern recognition from deals I'd worked. One scenario — Metered Usage Billing — came entirely from my colleague's domain knowledge because it was a gap in my own experience. I included it anyway, documented correctly, rather than leaving a hole in the playbook.</p>
+          <p class="prose">My manager reviewed the first version and pushed me to add the selling layer: objection handling, competitive positioning, stakeholder navigation, deal progression, and ROI framing. That feedback turned a technical reference document into a full field guide. Six iterations later, v6 shipped on May 28th.</p>
+        </div>
+
+        <!-- WHAT IT COVERS -->
+        <div class="content-section">
+          <p class="content-label">What it covers</p>
+          <p class="prose">The final document runs ten parts:</p>
+
+          <div class="coverage-list">
+            <div class="coverage-item">
+              <p class="coverage-num">01</p>
+              <div>
+                <p class="coverage-term">Context and call prep</p>
+                <p class="prose small">What makes digital subscriptions architecturally different from physical replenishment, and the two core mechanisms (Entitlements and Programs) that underpin every deal.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">02</p>
+              <div>
+                <p class="coverage-term">Discovery</p>
+                <p class="prose small">Tiered question sets for qualifying calls, deepening conversations, and technical stakeholder discussions — including one power question designed to surface the full scope of what's automated versus manually managed today.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">03</p>
+              <div>
+                <p class="coverage-term">Merchant scenarios</p>
+                <p class="prose small">Eight archetypes with scoping questions, architecture notes, and gotchas for each — from physical-plus-digital hybrids to connected hardware to metered usage billing.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">04</p>
+              <div>
+                <p class="coverage-term">Feature deep-dives</p>
+                <p class="prose small">Twelve reference sections on Programs, Entitlements, Automate, Klaviyo, the Recharge SDK, dunning, upgrades and downgrades, and more.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">05</p>
+              <div>
+                <p class="coverage-term">Competitive landscape</p>
+                <p class="prose small">Honest win/loss framing against Ordergroove, Recurly, Stay AI, Loop, and Shopify Subscriptions.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">06</p>
+              <div>
+                <p class="coverage-term">Objection handling</p>
+                <p class="prose small">Talk tracks for the seven most common objections, including the hardest one — a merchant who built their own sync job and doesn't see a reason to replace it.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">07</p>
+              <div>
+                <p class="coverage-term">Business value and ROI</p>
+                <p class="prose small">Engineering cost avoidance estimates and CFO talk tracks for champions who need to build internal approval.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">08</p>
+              <div>
+                <p class="coverage-term">Stakeholder navigation</p>
+                <p class="prose small">How the pitch changes depending on whether you're in front of a Retention lead, a CTO, an eCommerce Director, or a CFO.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">09</p>
+              <div>
+                <p class="coverage-term">Deal progression</p>
+                <p class="prose small">Stage-by-stage call sequence, POC design, and when to loop in Professional Services.</p>
+              </div>
+            </div>
+            <div class="coverage-item">
+              <p class="coverage-num">10</p>
+              <div>
+                <p class="coverage-term">Qualification and disqualification</p>
+                <p class="prose small">Explicit signals for when to lean in and when to walk away, including an EAP-specific qualification conversation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE RESULT -->
+        <div class="content-section">
+          <p class="content-label">The result</p>
+          <p class="prose">The playbook is in active use across the SE team. An Enterprise SE is currently referencing it in a deal with a major action camera brand — exactly the kind of connected hardware scenario the playbook was built to cover. More broadly, it documented knowledge that had been entirely tribal: the right discovery questions for access-control deals, the gotchas around EAP features, the competitive framing against platforms like Ordergroove and Recurly, the architecture decision points that derail implementations when they're missed in pre-sales.</p>
+          <p class="prose">That's the part of SE work that doesn't show up in a CRM. The playbook is now the artifact.</p>
+        </div>
+
+        <!-- WHAT THIS REPRESENTS -->
+        <div class="content-section">
+          <p class="content-label">What this represents</p>
+          <p class="prose">Sales Engineering is often described as a bridge between technical and commercial. What gets less attention is the third job: building the institutional knowledge that makes the bridge functional for everyone who comes after you. A playbook like this doesn't close a deal directly. But it raises the floor for every digital subscription deal the team works — which, over time, is worth more than any single win.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="case-footer">
+    <a href={`${base}work/prn-vision`} class="case-footer__back">← PRN Vision</a>
+    <a href={`${base}work`} class="case-footer__next">All case studies →</a>
+  </div>
+
+</BaseLayout>
+
+<style>
+  .case-block { padding: 5rem 3rem; position: relative; z-index: 1; }
+
+  .case-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .case-eyebrow { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; margin-top: 6rem; }
+  .case-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+  .case-title em { font-style: italic; color: var(--accent); }
+  .case-subtitle { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .case-summary { font-size: 1rem; font-weight: 300; line-height: 1.8; color: var(--text-secondary); max-width: 580px; }
+
+  .case-meta { display: flex; flex-direction: column; gap: 1rem; min-width: 210px; margin-top: 6rem; }
+  .meta-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
+  .meta-value { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+  .meta-value strong { color: var(--text-primary); font-weight: 500; }
+  .meta-divider { width: 100%; height: 1px; background: var(--border); }
+  .status-live { color: var(--accent); font-weight: 500; }
+
+  .case-body { display: grid; grid-template-columns: 200px 1fr; gap: 5rem; align-items: start; }
+
+  .case-nav {
+    position: sticky;
+    top: 7rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    gap: 0.1rem;
+  }
+  .case-nav-item {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0.4rem 0.5rem;
+    cursor: default;
+    transition: color 0.15s;
+  }
+  .case-nav-item.active, .case-nav-item:hover { color: var(--accent); }
+
+  .case-content { display: flex; flex-direction: column; gap: 4rem; }
+
+  .content-section { border-top: 1px solid var(--border); padding-top: 2.5rem; }
+  .content-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .prose {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+    max-width: 680px;
+  }
+  .prose strong { color: var(--text-primary); font-weight: 500; }
+  .prose em { color: var(--text-secondary); font-style: italic; }
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    background: rgba(255,255,255,0.06);
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+    color: var(--accent);
+  }
+  .prose.small { font-size: 0.88rem; margin-bottom: 0; }
+
+  /* Coverage list */
+  .coverage-list { display: flex; flex-direction: column; gap: 0; margin: 1.5rem 0 0; }
+  .coverage-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .coverage-item:last-child { border-bottom: none; }
+  .coverage-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    padding-top: 0.2rem;
+  }
+  .coverage-term {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Footer */
+  .case-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 3rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+  .case-footer__back,
+  .case-footer__next {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .case-footer__back:hover,
+  .case-footer__next:hover { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .case-header { grid-template-columns: 1fr; }
+    .case-meta { margin-top: 0; flex-direction: row; flex-wrap: wrap; }
+    .meta-divider { display: none; }
+    .meta-item { min-width: 140px; }
+    .case-body { grid-template-columns: 1fr; gap: 2rem; }
+    .case-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    .case-block { padding: 3rem 1.5rem; }
+    .coverage-item { grid-template-columns: 2rem 1fr; }
+  }
+</style>
