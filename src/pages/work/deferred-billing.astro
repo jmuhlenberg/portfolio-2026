@@ -4,8 +4,8 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
-  title="FASTer Way to Fat Loss — Enterprise Migration Case Study"
-  description="Multi-system orchestration across a coach-driven subscription platform — an enterprise sales engineering case study by John Muhlenberg."
+  title="Deferred billing across five systems — JWM"
+  description="Multi-system orchestration and deferred billing for a coaching-led fitness program: decoupling the purchase moment from the activation moment across five platforms."
   activePage="work"
 >
 
@@ -13,8 +13,8 @@ const base = import.meta.env.BASE_URL;
     <div class="case-header">
       <div>
         <p class="case-eyebrow">02 — Enterprise · Complex migration &amp; architecture</p>
-        <h1 class="case-title">FASTer Way to <em>Fat Loss</em></h1>
-        <p class="case-summary">An enterprise engagement involving physical and digital subscriptions, a coach-driven calendaring system, a first-of-its-kind SamCart migration, co-selling with Shopify, and more non-standard technical requirements than almost any deal I've worked.</p>
+        <h1 class="case-title">Deferred billing across <em>five systems</em></h1>
+        <p class="case-summary">An enterprise engagement for a coaching-led fitness program, involving physical and digital subscriptions, a coach-driven calendaring system, a first-of-its-kind migration source, co-selling with Shopify, and more non-standard technical requirements than almost any deal I've worked.</p>
       </div>
       <div class="case-meta">
         <div class="meta-item">
@@ -24,12 +24,12 @@ const base = import.meta.env.BASE_URL;
         <div class="meta-divider"></div>
         <div class="meta-item">
           <p class="meta-label">Business model</p>
-          <p class="meta-value">Direct sales / MLM · IoT · Physical + digital subscriptions</p>
+          <p class="meta-value">Direct-sales model · IoT · Physical + digital subscriptions</p>
         </div>
         <div class="meta-divider"></div>
         <div class="meta-item">
           <p class="meta-label">Migration source</p>
-          <p class="meta-value"><strong>SamCart</strong> (via Stripe tokens)</p>
+          <p class="meta-value"><strong>A checkout platform</strong> (via Stripe tokens)</p>
         </div>
         <div class="meta-divider"></div>
         <div class="meta-item">
@@ -61,10 +61,10 @@ const base = import.meta.env.BASE_URL;
           <div class="badge-row">
             <span class="badge">Co-sell with Shopify</span>
             <span class="badge">Multi-system</span>
-            <span class="badge">Direct sales / MLM</span>
+            <span class="badge">Direct-sales model</span>
           </div>
-          <p class="prose">FASTer Way to Fat Loss is a health and wellness company operating at enterprise scale — a direct sales / MLM model with an IoT component, selling both <strong>physical products and digital subscriptions</strong>. Their digital subscription tiers provide different levels of platform access and discounts across their website and app, tied to a proprietary coaching program delivered through assigned coaches on a calendar-based schedule.</p>
-          <p class="prose">They were migrating from <strong>SamCart</strong> with payment processing handled through Stripe. While Recharge is well-acquainted with Stripe customer tokens, SamCart itself was relatively uncharted territory — we had to first validate whether the subscription-related data inside SamCart was usable within Recharge's architecture at all. This was also a <strong>co-sell with Shopify</strong>, adding a layer of multi-party coordination to every technical and commercial conversation.</p>
+          <p class="prose">A coaching-led fitness program operates at enterprise scale — a direct-sales model with an IoT component, selling both <strong>physical products and digital subscriptions</strong>. Their digital subscription tiers provide different levels of platform access and discounts across their website and app, tied to a proprietary coaching program delivered through assigned coaches on a calendar-based schedule.</p>
+          <p class="prose">They were migrating from <strong>a checkout platform</strong> with payment processing handled through Stripe. While Recharge is well-acquainted with Stripe customer tokens, the checkout platform itself was relatively uncharted territory — we had to first validate whether the subscription-related data inside it was usable within Recharge's architecture at all. This was also a <strong>co-sell with Shopify</strong>, adding a layer of multi-party coordination to every technical and commercial conversation.</p>
         </div>
 
         <div class="content-section">
@@ -72,7 +72,7 @@ const base = import.meta.env.BASE_URL;
           <div class="complexity-grid">
             <div class="complexity-card">
               <p class="complexity-title">Uncharted migration source</p>
-              <p class="complexity-desc">SamCart had never been a Recharge migration source before. We couldn't assume data compatibility — we had to validate every subscription field against Recharge's data model before designing anything.</p>
+              <p class="complexity-desc">This checkout platform had never been a Recharge migration source before. We couldn't assume data compatibility — we had to validate every subscription field against Recharge's data model before designing anything.</p>
             </div>
             <div class="complexity-card">
               <p class="complexity-title">Coach-driven calendaring logic</p>
@@ -80,11 +80,11 @@ const base = import.meta.env.BASE_URL;
             </div>
             <div class="complexity-card">
               <p class="complexity-title">Deferred billing architecture</p>
-              <p class="complexity-desc">Customers are charged $249 at checkout, but their recurring $79/month billing doesn't begin until their coach's program round starts — a date that may be weeks in the future and isn't known at purchase time.</p>
+              <p class="complexity-desc">Customers pay an upfront program fee at checkout, but their lower recurring monthly billing doesn't begin until their coach's program round starts — a date that may be weeks in the future and isn't known at purchase time.</p>
             </div>
             <div class="complexity-card">
               <p class="complexity-title">Multi-system orchestration</p>
-              <p class="complexity-desc">ByDesign (commission engine), ShapeTech (frontend/order display), Recharge (subscription billing), Shopify (commerce), and Stripe / Shopify Payments all needed to speak to each other in the right sequence.</p>
+              <p class="complexity-desc">The commission engine, the frontend/order platform, Recharge (subscription billing), Shopify (commerce), and Stripe / Shopify Payments all needed to speak to each other in the right sequence.</p>
             </div>
             <div class="complexity-card">
               <p class="complexity-title">Dual subscription type logic</p>
@@ -92,34 +92,34 @@ const base = import.meta.env.BASE_URL;
             </div>
             <div class="complexity-card">
               <p class="complexity-title">Checkout display customization</p>
-              <p class="complexity-desc">The initial $249 charge needed to display in Shopify's checkout without surfacing the standard recurring billing details — since the $79/month rebill cadence wouldn't match what the customer was seeing at purchase.</p>
+              <p class="complexity-desc">The initial program fee needed to display in Shopify's checkout without surfacing the standard recurring billing details — since the monthly rebill cadence wouldn't match what the customer was seeing at purchase.</p>
             </div>
           </div>
         </div>
 
         <div class="content-section">
           <p class="content-label">Solution architecture</p>
-          <p class="prose">I built high-level solution designs in Lucidchart, mapping the full system interaction across every platform involved. The core challenge was sequencing: the right API calls and webhook listeners had to fire in the right order, with coach scheduling metadata flowing through at the right moment to drive billing behavior downstream.</p>
+          <p class="prose">I built high-level solution designs as architecture diagrams, mapping the full system interaction across every platform involved. The core challenge was sequencing: the right API calls and webhook listeners had to fire in the right order, with coach scheduling metadata flowing through at the right moment to drive billing behavior downstream.</p>
           <div class="arch-block">
             <div class="arch-row">
               <span class="arch-system">Checkout flow</span>
               <div class="arch-detail">
                 <p class="arch-title">Coach availability retrieved pre-purchase</p>
-                <p class="arch-desc">Before checkout, ShapeTech retrieves the assigned coach's next available program round from ByDesign. That start date is stored as a <strong>cart attribute</strong> and synced with the order post-checkout to trigger the correct Recharge API calls.</p>
+                <p class="arch-desc">Before checkout, the frontend/order platform retrieves the assigned coach's next available program round from the commission engine. That start date is stored as a <strong>cart attribute</strong> and synced with the order post-checkout to trigger the correct Recharge API calls.</p>
               </div>
             </div>
             <div class="arch-row">
               <span class="arch-system">Recharge API</span>
               <div class="arch-detail">
                 <p class="arch-title">Post-checkout subscription update sequence</p>
-                <p class="arch-desc">ShapeTech uses the stored start date to call Recharge's API and update the subscription's <strong>product, title, price, and billing frequency</strong> — aligning the $79/month recurring charge with the coach's actual program start date.</p>
+                <p class="arch-desc">The frontend/order platform uses the stored start date to call Recharge's API and update the subscription's <strong>product, title, price, and billing frequency</strong> — aligning the recurring monthly charge with the coach's actual program start date.</p>
               </div>
             </div>
             <div class="arch-row">
-              <span class="arch-system">ByDesign</span>
+              <span class="arch-system">Commission engine</span>
               <div class="arch-detail">
                 <p class="arch-title">Commission engine integration</p>
-                <p class="arch-desc">ByDesign manages coach scheduling — both corporate and individual coach availability. It acts as the source of truth for subscription start dates and must pass scheduling metadata to Recharge to ensure billing aligns with program access.</p>
+                <p class="arch-desc">The commission engine manages coach scheduling — both corporate and individual coach availability. It acts as the source of truth for subscription start dates and must pass scheduling metadata to Recharge to ensure billing aligns with program access.</p>
               </div>
             </div>
             <div class="arch-row">
@@ -132,8 +132,8 @@ const base = import.meta.env.BASE_URL;
             <div class="arch-row">
               <span class="arch-system">Data mapping</span>
               <div class="arch-detail">
-                <p class="arch-title">SamCart → Recharge field validation</p>
-                <p class="arch-desc">Before any architecture work, we mapped every SamCart subscription data field against Recharge's data model to confirm usability. This was the foundational step — without it, every downstream design assumption was at risk.</p>
+                <p class="arch-title">Source platform → Recharge field validation</p>
+                <p class="arch-desc">Before any architecture work, we mapped every source-platform subscription data field against Recharge's data model to confirm usability. This was the foundational step — without it, every downstream design assumption was at risk.</p>
               </div>
             </div>
           </div>
@@ -156,7 +156,7 @@ const base = import.meta.env.BASE_URL;
             </div>
             <div class="constraint-item">
               <span class="constraint-arrow">→</span>
-              <p class="constraint-text"><strong>Checkout display customization:</strong> The initial $249 charge needed to display in Shopify checkout without exposing the standard recurring billing cadence — since customers transition to $79/month after the program starts.</p>
+              <p class="constraint-text"><strong>Checkout display customization:</strong> The initial program fee needed to display in Shopify checkout without exposing the standard recurring billing cadence — since customers transition to a lower monthly rate after the program starts.</p>
             </div>
             <div class="constraint-item">
               <span class="constraint-arrow">→</span>
@@ -169,16 +169,16 @@ const base = import.meta.env.BASE_URL;
           <p class="content-label">Key challenge — the deferred billing problem</p>
           <div class="insight-block">
             <p class="insight-block__label">Architecture design challenge</p>
-            <p class="insight-block__text">The core tension of this engagement was that <strong>purchase moment and subscription activation moment were decoupled</strong> — sometimes by weeks. A customer pays $249 at checkout, but their subscription doesn't start until their assigned coach opens their next program round. That date isn't known at purchase, isn't set by the customer, and can shift based on individual or corporate coach scheduling decisions.</p>
+            <p class="insight-block__text">The core tension of this engagement was that <strong>purchase moment and subscription activation moment were decoupled</strong> — sometimes by weeks. A customer pays an upfront fee at checkout, but their subscription doesn't start until their assigned coach opens their next program round. That date isn't known at purchase, isn't set by the customer, and can shift based on individual or corporate coach scheduling decisions.</p>
           </div>
-          <p class="prose">The solution was to treat the checkout event and the subscription activation event as two distinct system moments, each with their own API interaction sequence. ShapeTech acts as the orchestration layer — retrieving the coach's start date pre-checkout, holding it as a cart attribute, and using it post-checkout to drive the Recharge API calls that set the actual billing schedule.</p>
+          <p class="prose">The solution was to treat the checkout event and the subscription activation event as two distinct system moments, each with their own API interaction sequence. The frontend/order platform acts as the orchestration layer — retrieving the coach's start date pre-checkout, holding it as a cart attribute, and using it post-checkout to drive the Recharge API calls that set the actual billing schedule.</p>
           <div class="pull-quote">"The hardest part wasn't any single technical problem. It was designing a system where five platforms had to agree on the right sequence of events — every time."</div>
         </div>
 
         <div class="content-section">
           <p class="content-label">What I'd do differently</p>
           <div class="learnings-list">
-            <div class="learning-item"><strong>Front-load the data mapping work.</strong> Validating SamCart's data model against Recharge's took longer than expected because it was uncharted. On any migration from a non-standard source, I'd now treat data mapping as a pre-discovery prerequisite — not something that runs in parallel with solution design.</div>
+            <div class="learning-item"><strong>Front-load the data mapping work.</strong> Validating the source platform's data model against Recharge's took longer than expected because it was uncharted. On any migration from a non-standard source, I'd now treat data mapping as a pre-discovery prerequisite — not something that runs in parallel with solution design.</div>
             <div class="learning-item"><strong>Establish a single source of truth for the co-sell workstream early.</strong> Co-selling with Shopify meant two parallel solution designs that needed to stay aligned. A shared architecture document and a standing sync cadence would have reduced the coordination overhead.</div>
             <div class="learning-item"><strong>Sequence the PAN migration risk more explicitly.</strong> The 3–5 week Stripe → Shopify Payments timeline is an external dependency that could hold up everything else. I'd want that surfaced earlier in the deal cycle as a named risk with a mitigation plan.</div>
             <div class="learning-item"><strong>The five-system orchestration design needed more failure mode analysis.</strong> I mapped the happy path well. In retrospect, I'd have spent more time explicitly designing what happens when any one of those five systems is delayed, returns an error, or sends data in an unexpected format.</div>
@@ -190,8 +190,8 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="case-footer">
-    <a href={`${base}work/nectar-hydration`} class="case-footer__back">← Nectar Hydration</a>
-    <a href={`${base}work/prn-vision`} class="case-footer__next">Next: PRN Vision →</a>
+    <a href={`${base}work/storefront-migration`} class="case-footer__back">← Storefront migration</a>
+    <a href={`${base}work/payment-migration`} class="case-footer__next">Next: Payment-token migration →</a>
   </div>
 
 </BaseLayout>

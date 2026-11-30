@@ -4,8 +4,8 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
-  title="PRN Vision — Multi-Storefront Migration Case Study"
-  description="Two-brand healthcare subscription migration with a legacy Cybersource payment gateway — an enterprise case study by John Muhlenberg."
+  title="Migrating payment tokens off a legacy gateway — JWM"
+  description="Planning a payment-token migration off a legacy Cybersource gateway for a two-brand health-supplement company, co-sold with Shopify."
   activePage="work"
 >
 
@@ -13,8 +13,8 @@ const base = import.meta.env.BASE_URL;
     <div class="case-header">
       <div>
         <p class="case-eyebrow">03 — Enterprise · Multi-storefront unification · Co-sell with Shopify</p>
-        <h1 class="case-title">PRN <em>Vision</em></h1>
-        <p class="case-summary">An enterprise deal involving two distinct healthcare brands — eye care and vet care — each running separate storefronts, each with their own technical teams, and all of it needing to migrate from a legacy Cybersource payment gateway that Shopify couldn't directly import.</p>
+        <h1 class="case-title">Migrating payment tokens <em>off a legacy gateway</em></h1>
+        <p class="case-summary">An enterprise deal for a two-brand health-supplement company — each brand running a separate storefront with its own technical team — and all of it needing to migrate from a legacy Cybersource payment gateway that Shopify couldn't directly import.</p>
       </div>
       <div class="case-meta">
         <div class="meta-item">
@@ -24,7 +24,7 @@ const base = import.meta.env.BASE_URL;
         <div class="meta-divider"></div>
         <div class="meta-item">
           <p class="meta-label">Brands</p>
-          <p class="meta-value">PRN (eye care) · VRS (vet care)</p>
+          <p class="meta-value">Brand A (eye health) · Brand B (pet health)</p>
         </div>
         <div class="meta-divider"></div>
         <div class="meta-item">
@@ -64,8 +64,8 @@ const base = import.meta.env.BASE_URL;
             <span class="badge">Multi-brand</span>
             <span class="badge">Healthcare</span>
           </div>
-          <p class="prose">PRN Vision is a healthcare company operating two distinct subscription businesses under one roof — <strong>PRN</strong> (eye care supplements) and <strong>VRS</strong> (veterinary care products). Both brands had separate storefronts, separate technical implementation partners, and separate internal stakeholders, but shared the same core migration challenge: getting off a legacy <strong>Cybersource payment gateway</strong> that Shopify simply couldn't import from directly.</p>
-          <p class="prose">This was a co-sell with <strong>Shopify Professional Services</strong>, meaning I was coordinating across two merchant brands and two company workstreams simultaneously. The deal involved a tight target go-live around early December 2025 and a cast of stakeholders including internal merchant leads, two development agencies (Alice and Codal), and both Shopify and Recharge solution teams.</p>
+          <p class="prose">A two-brand health-supplement company operates two distinct subscription businesses under one roof — <strong>Brand A</strong> (eye health supplements) and <strong>Brand B</strong> (pet health products). Both brands had separate storefronts, separate technical implementation partners, and separate internal stakeholders, but shared the same core migration challenge: getting off a legacy <strong>Cybersource payment gateway</strong> that Shopify simply couldn't import from directly.</p>
+          <p class="prose">This was a co-sell with <strong>Shopify Professional Services</strong>, meaning I was coordinating across two merchant brands and two company workstreams simultaneously. The deal involved a tight target go-live and a cast of stakeholders including internal merchant leads, two development agencies (a frontend agency and a backend/integrations agency), and both Shopify and Recharge solution teams.</p>
           <p class="prose">My role spanned the full pre-sales cycle: technical discovery, subscription strategy, feature recommendations, migration sequencing, and cross-team coordination. I was the primary Recharge voice across every merchant-facing conversation.</p>
         </div>
 
@@ -73,14 +73,14 @@ const base = import.meta.env.BASE_URL;
           <p class="content-label">The two brands</p>
           <div class="storefront-grid">
             <div class="storefront-card">
-              <p class="storefront-eyebrow">Brand 01 — Eye care</p>
-              <p class="storefront-title">PRN</p>
-              <p class="storefront-desc">Supplement-based eye care subscriptions. Running a custom subscription widget with middleware for sales tax. Implementation partners: Alice (frontend/Liquid) and Codal (backend/integrations). Primary focus: migrating to Recharge's out-of-the-box widget, Unity Portal, Concierge SMS, and bundle strategy.</p>
+              <p class="storefront-eyebrow">Brand 01 — Eye health</p>
+              <p class="storefront-title">Brand A</p>
+              <p class="storefront-desc">Supplement-based eye care subscriptions. Running a custom subscription widget with middleware for sales tax. Implementation partners: a frontend/Liquid agency and a backend/integrations agency. Primary focus: migrating to Recharge's out-of-the-box widget, Unity Portal, Concierge SMS, and bundle strategy.</p>
             </div>
             <div class="storefront-card">
-              <p class="storefront-eyebrow">Brand 02 — Vet care</p>
-              <p class="storefront-title">VRS</p>
-              <p class="storefront-desc">Veterinary supplement subscriptions on the same Cybersource → Braintree migration path as PRN, but with tighter timelines and higher sensitivity — highlighted as the more urgent of the two brands for payment gateway resolution.</p>
+              <p class="storefront-eyebrow">Brand 02 — Pet health</p>
+              <p class="storefront-title">Brand B</p>
+              <p class="storefront-desc">Pet health subscriptions on the same Cybersource → Braintree migration path as Brand A, but with tighter timelines and higher sensitivity — highlighted as the more urgent of the two brands for payment gateway resolution.</p>
             </div>
           </div>
         </div>
@@ -92,7 +92,7 @@ const base = import.meta.env.BASE_URL;
             <div class="phase-card">
               <p class="phase-label phase-label--recommended">Phase 1 — Recommended</p>
               <p class="phase-title">Cybersource → Braintree</p>
-              <p class="phase-desc">Migrate PANs to Braintree, connect as a <strong>secondary payment gateway</strong> in Shopify. Braintree has more flexible card validation requirements — accepting cards Shopify Payments would reject. Estimated 20–30% card loss during migration is a known tradeoff.</p>
+              <p class="phase-desc">Migrate PANs to Braintree, connect as a <strong>secondary payment gateway</strong> in Shopify. Braintree has more flexible card validation requirements — accepting cards Shopify Payments would reject. For this specific migration, we planned around an estimated 20–30% card loss as a known tradeoff.</p>
             </div>
             <div class="phase-card phase-card--dim">
               <p class="phase-label">Phase 2 — Optional, later</p>
@@ -110,7 +110,7 @@ const base = import.meta.env.BASE_URL;
               <span class="step-num">01</span>
               <div class="step-content">
                 <p class="step-title">Multi-track discovery across two brands and two agencies</p>
-                <p class="step-detail">With PRN and VRS running on separate implementation timelines, I ran parallel discovery tracks — maintaining a consistent Recharge narrative while surfacing brand-specific nuances. Alice handled Liquid frontend for PRN; Codal owned backend integrations for both.</p>
+                <p class="step-detail">With the two brands running on separate implementation timelines, I ran parallel discovery tracks — maintaining a consistent Recharge narrative while surfacing brand-specific nuances. The frontend agency handled Liquid for Brand A; the backend agency owned integrations for both.</p>
               </div>
             </div>
             <div class="step-item">
@@ -124,21 +124,21 @@ const base = import.meta.env.BASE_URL;
               <span class="step-num">03</span>
               <div class="step-content">
                 <p class="step-title">Widget and portal migration strategy</p>
-                <p class="step-detail">PRN was running a custom subscription widget with middleware for sales tax. I advised a <strong>low-risk testing approach</strong> — starting on a duplicated template or a low-selling product — and helped the team determine whether the existing widget was a removable block or embedded code requiring a full strip-out.</p>
+                <p class="step-detail">Brand A was running a custom subscription widget with middleware for sales tax. I advised a <strong>low-risk testing approach</strong> — starting on a duplicated template or a low-selling product — and helped the team determine whether the existing widget was a removable block or embedded code requiring a full strip-out.</p>
               </div>
             </div>
             <div class="step-item">
               <span class="step-num">04</span>
               <div class="step-content">
                 <p class="step-title">Migration sequencing and timeline management</p>
-                <p class="step-detail">For a target go-live in early December, Recharge needed <strong>two weeks' advance notice</strong> to schedule the migrations team. I coordinated sample data pulls from Netsuite, aligned on the migration data template, and helped the team understand the parallel workstreams that needed to run simultaneously.</p>
+                <p class="step-detail">For a hard target go-live, the migration work had to be <strong>scheduled well in advance</strong>. I coordinated sample data pulls from the ERP, aligned on the migration data template, and helped the team understand the parallel workstreams that needed to run simultaneously.</p>
               </div>
             </div>
             <div class="step-item">
               <span class="step-num">05</span>
               <div class="step-content">
                 <p class="step-title">Future-dated subscription workaround</p>
-                <p class="step-detail">The merchant asked about subscriptions that start in the future — not an out-of-the-box capability. I designed a <strong>workaround using line item properties and middleware</strong> to update the next charge date post-purchase, while being transparent that native Shopify draft order support for subscriptions was on the roadmap for H1 2026.</p>
+                <p class="step-detail">The merchant asked about subscriptions that start in the future — not an out-of-the-box capability. I designed a <strong>workaround using line item properties and middleware</strong> to update the next charge date post-purchase, while being transparent that it was a workaround rather than a native capability.</p>
               </div>
             </div>
           </div>
@@ -149,7 +149,7 @@ const base = import.meta.env.BASE_URL;
           <div class="feature-list">
             <div class="feature-item">
               <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Unity Portal:</strong> Recommended as the customer-facing subscription management hub — unifying the previously fragmented Shopify and Recharge login experience. Demonstrated live with a 86% customer preference rate over traditional portals for common actions.</p>
+              <p class="feature-text"><strong>Unity Portal:</strong> Recommended as the customer-facing subscription management hub — unifying the previously fragmented Shopify and Recharge login experience.</p>
             </div>
             <div class="feature-item">
               <span class="feature-arrow">→</span>
@@ -157,7 +157,7 @@ const base = import.meta.env.BASE_URL;
             </div>
             <div class="feature-item">
               <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Advanced dunning with AI recovery:</strong> Estimated 23%+ improvement in failed payment recovery rates — a meaningful number at enterprise subscription volume.</p>
+              <p class="feature-text"><strong>Advanced dunning:</strong> Recommended to improve recovery of failed payments at enterprise subscription volume.</p>
             </div>
             <div class="feature-item">
               <span class="feature-arrow">→</span>
@@ -183,9 +183,9 @@ const base = import.meta.env.BASE_URL;
         <div class="content-section">
           <p class="content-label">What I'd do differently</p>
           <div class="learnings-list">
-            <div class="learning-item"><strong>Get the sample data earlier.</strong> The Netsuite data pull happened later than ideal. For any deal with a hard go-live date, I'd now treat sample data as a discovery prerequisite — something to request on the first call, not the fourth.</div>
+            <div class="learning-item"><strong>Get the sample data earlier.</strong> The ERP data pull happened later than ideal. For any deal with a hard go-live date, I'd now treat sample data as a discovery prerequisite — something to request on the first call, not the fourth.</div>
             <div class="learning-item"><strong>Establish a single shared project document across all parties from day one.</strong> With two brands, two agencies, and two vendor solution teams, communication was at times fragmented. A shared source of truth would have reduced repeated context-setting.</div>
-            <div class="learning-item"><strong>Surface the 20–30% card loss risk more prominently upfront.</strong> We discussed it, but I'd want that number foregrounded earlier — as a known variable the merchant needs to factor into launch planning and customer communication strategy.</div>
+            <div class="learning-item"><strong>Surface the card-loss risk more prominently upfront.</strong> We discussed the estimate for this migration, but I'd want it foregrounded earlier — as a known variable the merchant needs to factor into launch planning and customer communication strategy.</div>
             <div class="learning-item"><strong>The Concierge SMS phasing decision deserved more structure.</strong> I'd have brought a clearer decision framework — cost, complexity, timeline impact, expected retention lift — to help the merchant make the call with confidence rather than leaving it as an ongoing discussion.</div>
           </div>
         </div>
@@ -195,7 +195,7 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="case-footer">
-    <a href={`${base}work/faster-way`} class="case-footer__back">← FASTer Way</a>
+    <a href={`${base}work/deferred-billing`} class="case-footer__back">← Deferred billing</a>
     <a href={`${base}work`} class="case-footer__next">All case studies →</a>
   </div>
 

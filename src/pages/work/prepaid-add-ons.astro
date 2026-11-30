@@ -4,16 +4,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Little Words Project — JWM" activePage="work">
+<BaseLayout
+  title="Add-ons for prepaid subscribers — JWM"
+  description="Designing and building a prepaid add-on experience the platform didn't support natively, for a jewelry subscription brand: a working proof of concept, two implementation options, and a cancellation-gating solution."
+  activePage="work"
+>
 
   <div class="case-block grid-overlay">
 
     <div class="case-header">
       <div>
         <p class="case-eyebrow">Solutioning · Prepaid architecture</p>
-        <h1 class="case-title">Little <em>Words</em> Project</h1>
+        <h1 class="case-title">Add-ons for <em>prepaid subscribers</em></h1>
         <p class="case-subtitle">Solving the Prepaid Upsell Gap</p>
-        <p class="case-summary">Little Words Project runs one of the faster-growing subscription programs in the jewelry space — but prepaid subscribers were hitting a dead end in the portal. The native Recharge cross-sell carousel doesn't display for prepaid customers at all, by design. That meant a meaningful slice of their most committed subscribers couldn't access exclusive drop products. I came into this engagement mid-cycle, built a working proof of concept before the first technical call, and walked out with a two-option solution architecture and complete implementation documentation for both paths.</p>
+        <p class="case-summary">A jewelry subscription brand with a fast-growing prepaid program had a gap: prepaid subscribers were hitting a dead end in the portal. The native Recharge cross-sell carousel doesn't display for prepaid customers at all, by design. That meant a meaningful slice of their most committed subscribers couldn't access exclusive drop products. I came into this engagement mid-cycle, built a working proof of concept before the first technical call, and walked out with a two-option solution architecture and complete implementation documentation for both paths.</p>
       </div>
       <div class="case-meta">
         <div class="meta-item">
@@ -52,9 +56,9 @@ const base = import.meta.env.BASE_URL;
         <!-- THE BRIEF -->
         <div class="content-section">
           <p class="content-label">The brief</p>
-          <p class="prose">Little Words Project sells prepaid subscription boxes — customers pay upfront for six or twelve months of monthly shipments. The program was growing fast, but the team had identified a problem they couldn't work around natively: prepaid subscribers had no way to purchase exclusive add-on products through the Recharge customer portal.</p>
-          <p class="prose">The root cause is a Recharge platform constraint. Prepaid orders are zero-dollar shipment objects — billing already happened at checkout, so there's no charge event per shipment. The native cross-sell carousel is intentionally hidden for any customer with an active prepaid subscription. There's no configuration toggle to change this. For Little Words Project, whose subscriber research showed one in five subscribers weren't even aware of the exclusive drops, this was a compounding problem: the subscribers most committed to the brand were the ones getting the worst portal experience.</p>
-          <p class="prose">The ask, coming from their VP of Site Strategy and the Founder, was direct: figure out how to close this gap before they could confidently offer prepaid plans at scale.</p>
+          <p class="prose">The brand sells prepaid subscription boxes — customers pay upfront for six or twelve months of monthly shipments. The program was growing fast, but the team had identified a problem they couldn't work around natively: prepaid subscribers had no way to purchase exclusive add-on products through the Recharge customer portal.</p>
+          <p class="prose">The root cause is a Recharge platform constraint. Prepaid orders are zero-dollar shipment objects — billing already happened at checkout, so there's no charge event per shipment. The native cross-sell carousel is intentionally hidden for any customer with an active prepaid subscription. There's no configuration toggle to change this. For this brand, it was a compounding problem: the subscribers most committed to the brand were the ones getting the worst portal experience.</p>
+          <p class="prose">The ask, coming from their leadership team, was direct: figure out how to close this gap before they could confidently offer prepaid plans at scale.</p>
         </div>
 
         <!-- THE POC -->
@@ -71,11 +75,11 @@ const base = import.meta.env.BASE_URL;
           <p class="content-label">The architecture</p>
           <p class="prose">The technical problem has two layers.</p>
           <p class="prose"><strong>Layer one:</strong> you can't add a paid item to a zero-dollar prepaid shipment. Prepaid orders don't have a charge event per shipment — the full subscription amount was collected at checkout. Adding a one-time product to the shipment object directly would price it at $0. Recharge would never charge the customer for it. An earlier approach I explored was injecting add-on line items directly into the queued prepaid order via the Admin API (<code>{`PUT /orders/{id}`}</code>). This was ruled out: line items in a prepaid order carry a unit price of $0 by design, it would require a backend proxy server to hold the Admin API token securely, and it creates a confusing billing mismatch. The correct path is <code>createOnetime()</code> — a one-time charge object, scheduled to the prepaid shipment date, processed automatically by Recharge at the full retail price.</p>
-          <p class="prose"><strong>Layer two:</strong> a separate charge object creates a timing gap. Recharge processes standard charges at 13:00 UTC (8:00am EST). Prepaid shipments process at 4:00pm EST on the same day. The add-on order lands in Shopify approximately seven hours before the prepaid box order. For an in-house fulfillment team, that's a real operational consideration.</p>
+          <p class="prose"><strong>Layer two:</strong> a separate charge object creates a timing gap. Standard charges and prepaid shipments are processed at different times of day, so the add-on order lands in Shopify several hours before the prepaid box order. For an in-house fulfillment team, that's a real operational consideration.</p>
 
           <div class="insight-callout">
             <p class="insight-label">The recommended solution</p>
-            <p class="insight-body">A Shopify Flow automation tags the add-on charge order with a prepaid association reference when it arrives in Shopify. The fulfillment team holds tagged orders until the prepaid shipment arrives at 4pm, then pairs and ships together. LWP has in-house fulfillment and confirmed this is manageable — prepaid processing days are infrequent, and if a pair occasionally misses and ships separately, the customer experience impact is low.</p>
+            <p class="insight-body">A Shopify Flow automation tags the add-on charge order with a prepaid association reference when it arrives in Shopify. The fulfillment team holds tagged orders until the prepaid shipment arrives, then pairs and ships together. The brand has in-house fulfillment and confirmed this is manageable — prepaid processing days are infrequent, and if a pair occasionally misses and ships separately, the customer experience impact is low.</p>
           </div>
 
           <p class="prose">One other thing worth noting: if an add-on charge fails, it enters Recharge's standard dunning process independently. The prepaid shipment always processes on schedule regardless of what happens to the add-on charge — there's no risk of a failed upsell holding up the core subscription.</p>
@@ -98,18 +102,18 @@ const base = import.meta.env.BASE_URL;
             <p class="problem-num">B</p>
             <div>
               <p class="problem-title">Storefront Landing Page (Phase 2)</p>
-              <p class="prose">A dedicated page on the Little Words Project storefront that displays subscriber-exclusive add-on products in logged-in and logged-out states. Logged-out visitors can see what subscribers have access to (passive acquisition). Logged-in prepaid subscribers can add products using the same underlying <code>createOnetime()</code> mechanism. This path requires more development — storefront build plus a portal entry point — and introduces subscriber tag gating via Shopify Flow to control purchase access. The same fulfillment timing gap applies. Recommended as a Phase 2 enhancement after Option A is validated.</p>
+              <p class="prose">A dedicated page on the brand's storefront that displays subscriber-exclusive add-on products in logged-in and logged-out states. Logged-out visitors can see what subscribers have access to (passive acquisition). Logged-in prepaid subscribers can add products using the same underlying <code>createOnetime()</code> mechanism. This path requires more development — storefront build plus a portal entry point — and introduces subscriber tag gating via Shopify Flow to control purchase access. The same fulfillment timing gap applies. Recommended as a Phase 2 enhancement after Option A is validated.</p>
             </div>
           </div>
 
-          <p class="prose">I also addressed a separate concern the team surfaced mid-call: the existing cancellation rules. The three-payment minimum applied to month-to-month subscriptions was also applying to prepaid plans, which had no business justification — a prepaid subscriber who's already paid upfront for six or twelve months should be able to cancel their renewal without a gate. I delivered a complete, ready-to-deploy cancellation gate: a custom script in Recharge's Advanced Code section that checks subscription type first, exempts prepaid subscribers entirely, and enforces the order minimum only for recurring subscribers. If a recurring subscriber doesn't qualify yet, they see a modal telling them how many orders remain. The implementation ships as two script blocks with a full testing checklist and a customization reference for the LWP team to adjust thresholds and copy without touching the core logic.</p>
+          <p class="prose">I also addressed a separate concern the team surfaced mid-call: the existing cancellation rules. The three-payment minimum applied to month-to-month subscriptions was also applying to prepaid plans, which had no business justification — a prepaid subscriber who's already paid upfront for six or twelve months should be able to cancel their renewal without a gate. I delivered a complete, ready-to-deploy cancellation gate: a custom script in Recharge's Advanced Code section that checks subscription type first, exempts prepaid subscribers entirely, and enforces the order minimum only for recurring subscribers. If a recurring subscriber doesn't qualify yet, they see a modal telling them how many orders remain. The implementation ships as two script blocks with a full testing checklist and a customization reference for the client's team to adjust thresholds and copy without touching the core logic.</p>
         </div>
 
         <!-- WHAT THIS REPRESENTS -->
         <div class="content-section">
           <p class="content-label">What this represents</p>
           <p class="prose">Technical solutioning in growth accounts is different from pre-sales work. The merchant has already committed. The stakes are about retention, expansion, and whether Recharge can actually do what it promised. Coming in with a working POC before the first call — even one that surfaces the tradeoff clearly — changes the tone of the conversation. It moves from "here's what might be possible" to "here's what I've already built, here's where it breaks, and here's how we fix it."</p>
-          <p class="prose">The LWP engagement also required holding two different kinds of complexity at once: the platform constraint (prepaid architecture, SDK vs. Admin API, charge object model) and the merchant reality (in-house fulfillment, subscriber confusion, a founder in the room). The solution I recommended isn't the most technically elegant path. It's the one with the shortest implementation timeline, the lowest infrastructure cost, and the clearest operational playbook for the team running it.</p>
+          <p class="prose">This engagement also required holding two different kinds of complexity at once: the platform constraint (prepaid architecture, SDK vs. Admin API, charge object model) and the merchant reality (in-house fulfillment, subscriber confusion, senior stakeholders in the room). The solution I recommended isn't the most technically elegant path. It's the one with the shortest implementation timeline, the lowest infrastructure cost, and the clearest operational playbook for the team running it.</p>
         </div>
 
       </div>
