@@ -35,6 +35,7 @@ const base = import.meta.env.BASE_URL;
           <p>The clearest signal between these two churn types lives in the timing data, and most brands aren't reading it carefully enough.</p>
           <p>Retention-responsive churn tends to cluster at predictable friction points — failed payments, renewal moments, post-holiday resets. It's episodic. It responds to intervention because it's driven by circumstance rather than conviction.</p>
           <p>Product churn has a different pattern. It tends to concentrate in the early lifecycle — the first two to four billing cycles — and then again at natural reassessment moments like the three or six month mark. Early churn in particular is a loud signal. A subscriber who cancels in the first 60 days isn't experiencing friction. They're telling you something about the gap between what they expected and what they received.</p>
+          {/* TODO(John): confirm "when I work with subscription brands on retention strategy… cohort timing data" reflects real practice. */}
           <p>When I work with subscription brands on retention strategy, the first thing I look at isn't the cancellation flow — it's the cohort timing data. Where exactly are subscribers leaving? If the answer is concentrated in the early lifecycle, no amount of retention optimization downstream is going to move the number meaningfully. The problem isn't retention. The problem is the onboarding experience, the product expectation, or the value delivery in those critical first weeks.</p>
           <p>That's a product problem. And it requires a product answer.</p>
         </section>
@@ -89,7 +90,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="post-footer">
     <a href={`${base}writing`} class="post-footer__back">← All writing</a>
-    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Get notified when new posts go up →</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
   </div>
 
 </BaseLayout>

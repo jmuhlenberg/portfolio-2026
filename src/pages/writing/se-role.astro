@@ -34,6 +34,7 @@ const base = import.meta.env.BASE_URL;
           <h2>The moment you realize you're a translator, not a technologist</h2>
           <p>Early in my SE career I thought the job was mostly technical. Know the product deeply, demo it well, answer the hard questions. I spent a lot of energy on product depth — understanding every edge case, every API endpoint, every configuration option.</p>
           <p>That knowledge mattered. It still matters. But the moment that reframed everything for me was a call where I gave a technically accurate answer that completely killed the momentum of a deal.</p>
+          {/* TODO(John): confirm the roadmap-call anecdote is a real call or reframe as a general observation. */}
           <p>The prospect had asked whether a specific integration was supported. I told them the honest answer: it was on the roadmap but not yet available. Technically correct. Commercially disastrous. What I should have done was understand what they actually needed that integration for, assess whether there was an existing path that addressed the same underlying problem, and lead with that — with the roadmap item as supporting context rather than the headline.</p>
           <p>The realization was this: the job isn't to answer questions accurately. It's to understand what's behind the question, and respond to that. Technical knowledge is the tool. Understanding the business problem is the job.</p>
           <p>That's the translation layer. And it's harder than it sounds, because it requires you to hold two models in your head simultaneously — the technical reality of what your product does, and the commercial reality of what the prospect actually needs — and find the shortest honest path between them.</p>
@@ -65,7 +66,7 @@ const base = import.meta.env.BASE_URL;
       <aside class="post-sidebar">
         <div class="sidebar-block">
           <p class="sidebar-label">About this post</p>
-          <p class="sidebar-text">Written from several years in the SE seat — across recruiting tech, point-of-sale, and subscription e-commerce. The translation problem is real regardless of the industry.</p>
+          <p class="sidebar-text">Written from the SE seat, and from years in support and implementation before it.</p>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-label">Filed under</p>
@@ -78,7 +79,7 @@ const base = import.meta.env.BASE_URL;
         <div class="sidebar-block">
           <p class="sidebar-label">Related reading</p>
           <a href={`${base}writing/cosell-coordination`} class="sidebar-link">Co-selling is a coordination problem, not a relationship problem →</a>
-          <a href={`${base}writing/colorful-resume`} class="sidebar-link">The colorful resume advantage →</a>
+          <a href={`${base}writing/subscription-harder`} class="sidebar-link">Why subscription commerce is harder than it looks from the outside →</a>
         </div>
       </aside>
 
@@ -88,7 +89,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="post-footer">
     <a href={`${base}writing`} class="post-footer__back">← All writing</a>
-    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Get notified when new posts go up →</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
   </div>
 
 </BaseLayout>
