@@ -4,7 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Digital Subscriptions Playbook — JWM" activePage="work">
+<BaseLayout
+  title="Digital Subscriptions Playbook — JWM"
+  description="An internal field guide I built for sales engineers working digital-subscription deals: discovery, access-control architecture, objection handling, and deal qualification."
+  activePage="work"
+>
 
   <div class="case-block grid-overlay">
 
@@ -13,7 +17,7 @@ const base = import.meta.env.BASE_URL;
         <p class="case-eyebrow">Enablement · Knowledge management</p>
         <h1 class="case-title">Digital Subscriptions <em>Playbook</em></h1>
         <p class="case-subtitle">From tribal knowledge to a field guide</p>
-        <p class="case-summary">Most SE teams carry deep, unwritten knowledge about the verticals they sell into. Nobody documents it. Nobody has to — until the next person walks into the same deal blind. I was assigned to change that for digital subscriptions. What came back was a 10-part field guide covering discovery, architecture, objection handling, competitive positioning, and deal progression — built from scratch in two months.</p>
+        <p class="case-summary">Most SE teams carry deep, unwritten knowledge about the verticals they sell into. Nobody documents it. Nobody has to — until the next person walks into the same deal blind. I was assigned to change that for digital subscriptions. What came back was a 10-part field guide covering discovery, architecture, objection handling, evaluation positioning, and deal progression — built from scratch in two months.</p>
       </div>
       <div class="case-meta">
         <div class="meta-item">
@@ -53,20 +57,20 @@ const base = import.meta.env.BASE_URL;
         <!-- THE BRIEF -->
         <div class="content-section">
           <p class="content-label">The brief</p>
-          <p class="prose">My manager assigned this as a Q2 project: build a playbook for digital subscription deals. There was no starting document, no prior version, no template. The vertical had real complexity — access control architecture, EAP-status features, hybrid physical-digital merchant models — and the team's knowledge of it lived entirely in the heads of the SEs who had worked those deals. The deliverable was a field guide the full SE team could actually use.</p>
+          <p class="prose">My manager assigned this as a Q2 project: build a playbook for digital subscription deals. There was no starting document, no prior version, no template. The vertical had real complexity — access control architecture, newer capabilities with limited precedent, hybrid physical-digital merchant models — and the team's knowledge of it lived entirely in the heads of the SEs who had worked those deals. The deliverable was a field guide the full SE team could actually use.</p>
         </div>
 
         <!-- THE CHALLENGE -->
         <div class="content-section">
           <p class="content-label">The challenge</p>
-          <p class="prose">Digital subscriptions aren't a single problem. A merchant selling connected fitness hardware has different architecture requirements than a content platform gating articles behind a paywall, which is different again from a VIP membership program delivering perks to physical subscribers. The playbook had to be specific enough to be useful and broad enough to cover the range. It also had to explain two features — Entitlements and Programs — that are both in Early Adopter status, which means every section touching them required nuance around EAP risk, implementation readiness, and how to qualify a merchant before committing SE time.</p>
+          <p class="prose">Digital subscriptions aren't a single problem. A merchant selling connected fitness hardware has different architecture requirements than a content platform gating articles behind a paywall, which is different again from a VIP membership program delivering perks to physical subscribers. The playbook had to be specific enough to be useful and broad enough to cover the range. It also had to explain two newer capabilities — access control and program-based billing — which meant every section touching them required nuance around implementation readiness and how to qualify a merchant before committing SE time.</p>
         </div>
 
         <!-- THE PROCESS -->
         <div class="content-section">
           <p class="content-label">The process</p>
           <p class="prose">I started with the solutioning layer: the eight merchant scenarios, the discovery questions, the feature deep-dives, and the architecture decision trees. The raw material came from Recharge's own documentation, call transcripts from a colleague who had prior experience with digital subscription merchants, and my own pattern recognition from deals I'd worked. One scenario — Metered Usage Billing — came entirely from my colleague's domain knowledge because it was a gap in my own experience. I included it anyway, documented correctly, rather than leaving a hole in the playbook.</p>
-          <p class="prose">My manager reviewed the first version and pushed me to add the selling layer: objection handling, competitive positioning, stakeholder navigation, deal progression, and ROI framing. That feedback turned a technical reference document into a full field guide. Six iterations later, v6 shipped on May 28th.</p>
+          <p class="prose">My manager reviewed the first version and pushed me to add the selling layer: objection handling, evaluation positioning, stakeholder navigation, deal progression, and ROI framing. That feedback turned a technical reference document into a full field guide. Six iterations later, v6 shipped on May 28th.</p>
         </div>
 
         <!-- WHAT IT COVERS -->
@@ -79,7 +83,7 @@ const base = import.meta.env.BASE_URL;
               <p class="coverage-num">01</p>
               <div>
                 <p class="coverage-term">Context and call prep</p>
-                <p class="prose small">What makes digital subscriptions architecturally different from physical replenishment, and the two core mechanisms (Entitlements and Programs) that underpin every deal.</p>
+                <p class="prose small">What makes digital subscriptions architecturally different from physical replenishment, and the two core mechanisms (access-control capabilities and program-based billing) that underpin every deal.</p>
               </div>
             </div>
             <div class="coverage-item">
@@ -100,14 +104,14 @@ const base = import.meta.env.BASE_URL;
               <p class="coverage-num">04</p>
               <div>
                 <p class="coverage-term">Feature deep-dives</p>
-                <p class="prose small">Twelve reference sections on Programs, Entitlements, Automate, Klaviyo, the Recharge SDK, dunning, upgrades and downgrades, and more.</p>
+                <p class="prose small">Twelve reference sections on program-based billing, access-control capabilities, Automate, Klaviyo, the Recharge SDK, dunning, upgrades and downgrades, and more.</p>
               </div>
             </div>
             <div class="coverage-item">
               <p class="coverage-num">05</p>
               <div>
-                <p class="coverage-term">Competitive landscape</p>
-                <p class="prose small">Honest win/loss framing against Ordergroove, Recurly, Stay AI, Loop, and Shopify Subscriptions.</p>
+                <p class="coverage-term">Evaluation framing</p>
+                <p class="prose small">Honest framing of where the platform fits a digital subscription deal and where it doesn't.</p>
               </div>
             </div>
             <div class="coverage-item">
@@ -142,7 +146,7 @@ const base = import.meta.env.BASE_URL;
               <p class="coverage-num">10</p>
               <div>
                 <p class="coverage-term">Qualification and disqualification</p>
-                <p class="prose small">Explicit signals for when to lean in and when to walk away, including an EAP-specific qualification conversation.</p>
+                <p class="prose small">Explicit signals for when to lean in and when to walk away, including a qualification conversation for newer capabilities.</p>
               </div>
             </div>
           </div>
@@ -151,7 +155,7 @@ const base = import.meta.env.BASE_URL;
         <!-- THE RESULT -->
         <div class="content-section">
           <p class="content-label">The result</p>
-          <p class="prose">The playbook is in active use across the SE team. An Enterprise SE is currently referencing it in a deal with a major action camera brand — exactly the kind of connected hardware scenario the playbook was built to cover. More broadly, it documented knowledge that had been entirely tribal: the right discovery questions for access-control deals, the gotchas around EAP features, the competitive framing against platforms like Ordergroove and Recurly, the architecture decision points that derail implementations when they're missed in pre-sales.</p>
+          <p class="prose">The playbook is in active use across the SE team. It documented knowledge that had been entirely tribal: the right discovery questions for access-control deals, the gotchas around newer capabilities, honest evaluation framing, the architecture decision points that derail implementations when they're missed in pre-sales.</p>
           <p class="prose">That's the part of SE work that doesn't show up in a CRM. The playbook is now the artifact.</p>
         </div>
 
@@ -166,8 +170,8 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="case-footer">
-    <a href={`${base}work/little-words-project`} class="case-footer__back">← Little Words Project</a>
-    <a href={`${base}work/mill`} class="case-footer__next">Next: Mill →</a>
+    <a href={`${base}work/deferred-billing`} class="case-footer__back">← Deferred billing</a>
+    <a href={`${base}work`} class="case-footer__next">All case studies →</a>
   </div>
 
 </BaseLayout>
@@ -313,5 +317,11 @@ const base = import.meta.env.BASE_URL;
   @media (max-width: 600px) {
     .case-block { padding: 3rem 1.5rem; }
     .coverage-item { grid-template-columns: 2rem 1fr; }
+  }
+
+  /* Mobile (375px) */
+  @media (max-width: 600px) {
+    .case-eyebrow { margin-top: 4rem; }
+    .case-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
   }
 </style>

@@ -1,31 +1,39 @@
 ---
+import { EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const base = import.meta.env.BASE_URL;
+
 const marqueeItems = [
-  'Subscription Infrastructure', 'Technical Discovery', 'Merchant Growth',
-  'Business Strategy', 'SaaS Retention', 'Revenue Architecture',
-  'API Integration', 'Custom Code Projects',
+  'Solution Design', 'Technical Discovery', 'POC Development',
+  'Payments & Billing Architecture', 'API & Webhook Integration',
+  'Payment Token Migrations', 'AI-Assisted Prototyping', 'Product Feedback Loops',
 ];
 const allItems = [...marqueeItems, ...marqueeItems];
 ---
 
-<BaseLayout title="John Muhlenberg — Sales Engineer" activePage="home">
+<BaseLayout
+  title="John Muhlenberg — Sales Engineer"
+  description="Sales Engineer at Recharge. I run technical discovery, design billing and payments architecture across multi-system deals, and build the proof of concept that wins the evaluation."
+  activePage="home"
+>
 
   <section class="hero grid-overlay">
     <h1 class="sr-only">John Muhlenberg — Sales Engineer at Recharge</h1>
-    <p class="hero__eyebrow animate-fade-up animate-fade-up--delay-1">Sales Engineer · Recharge</p>
+    <p class="hero__eyebrow animate-fade-up animate-fade-up--delay-1">Sales Engineer · Billing, Payments &amp; Recurring Revenue</p>
     <p class="hero__name animate-fade-up animate-fade-up--delay-2">John Muhlenberg</p>
     <h2 class="hero__headline animate-fade-up animate-fade-up--delay-3">
-      I help merchants stop<br>guessing and start <em>growing.</em>
+      I find the technical truth in a deal,<br>then <em>prove it.</em>
     </h2>
     <p class="hero__sub animate-fade-up animate-fade-up--delay-4">
-      I sit at the intersection of technical depth and commercial clarity —
-      translating complex subscription infrastructure into decisions that
-      actually move revenue.
+      I run technical discovery, design solutions across multi-system
+      architectures, and build the proof of concept that wins the
+      evaluation — translating between engineering and the people signing
+      the contract.
     </p>
     <div class="hero__actions animate-fade-up animate-fade-up--delay-4">
-      <a href="/work" class="btn-primary">See my work</a>
-      <a href="/writing" class="btn-secondary">Read my thinking <span class="arrow">→</span></a>
+      <a href={`${base}work`} class="btn-primary">See my work</a>
+      <a href={`${base}writing`} class="btn-secondary">Read my thinking <span class="arrow">→</span></a>
     </div>
     <div class="hero__role-tag">
       <span class="mono-label">Currently at</span>
@@ -49,23 +57,23 @@ const allItems = [...marqueeItems, ...marqueeItems];
 
   <section class="preview">
     <div class="preview-grid">
-      <a href="/thinking" class="preview-card">
+      <a href={`${base}thinking`} class="preview-card">
         <p class="preview-card__num">01 — Frameworks</p>
         <h2 class="preview-card__title">How I Think</h2>
-        <p class="preview-card__desc">The mental models I use for discovery, technical evaluation, and translating complexity into commercial clarity.</p>
+        <p class="preview-card__desc">How I qualify deals, write up options with the irreversible choices flagged, and draw the line between blueprint and build.</p>
         <span class="preview-card__cta">Explore frameworks →</span>
       </a>
-      <a href="/work" class="preview-card">
+      <a href={`${base}work`} class="preview-card">
         <p class="preview-card__num">02 — Case Studies</p>
         <h2 class="preview-card__title">Work</h2>
-        <p class="preview-card__desc">Projects and wins — each written as a real case study. Problem, approach, outcome, and what I'd do differently.</p>
+        <p class="preview-card__desc">Billing and payments case studies — rental billing, deferred billing, token migrations. Latest: a prepaid add-on experience that helped a client's subscription club grow revenue 66%.</p>
         <span class="preview-card__cta">See the work →</span>
       </a>
-      <a href="/writing" class="preview-card">
+      <a href={`${base}writing`} class="preview-card">
         <p class="preview-card__num">03 — Writing</p>
         <h2 class="preview-card__title">Writing</h2>
-        <p class="preview-card__desc">Business strategy through the lens of an SE. Subscription economics, merchant behaviour, and ideas I can't stop thinking about.</p>
-        <span class="preview-card__cta">Read the blog →</span>
+        <p class="preview-card__desc">Billing and payments architecture first, plus notes on sales engineering and subscription economics.</p>
+        <span class="preview-card__cta">Read the writing →</span>
       </a>
     </div>
   </section>
@@ -77,7 +85,7 @@ const allItems = [...marqueeItems, ...marqueeItems];
     <div class="footer-cta__links">
       <a href="https://www.linkedin.com/in/jwmuhlenberg/" target="_blank" rel="noopener" class="footer-cta__link">LinkedIn ↗</a>
       <a href="https://github.com/jmuhlenberg" target="_blank" rel="noopener" class="footer-cta__link">GitHub ↗</a>
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="footer-cta__link">Email ↗</a>
+      <a href={`mailto:${EMAIL}`} class="footer-cta__link">Email ↗</a>
     </div>
   </div>
 
@@ -110,7 +118,7 @@ const allItems = [...marqueeItems, ...marqueeItems];
   }
   .hero__headline {
     font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-size: clamp(2.75rem, 6vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.03em;
     max-width: 900px;
@@ -277,4 +285,17 @@ const allItems = [...marqueeItems, ...marqueeItems];
     transition: color 0.2s;
   }
   .footer-cta__link:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .preview-grid { grid-template-columns: 1fr; }
+    .footer-cta { flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .footer-cta__links { align-items: flex-start; }
+    .hero__role-tag { position: static; align-items: flex-start; margin-top: 2.5rem; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 7rem 1.25rem 3rem; }
+    .preview { padding: 3rem 1.25rem; }
+    .footer-cta { padding: 3rem 1.25rem; }
+  }
 </style>

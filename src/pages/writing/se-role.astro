@@ -1,9 +1,14 @@
 ---
+import { EMAIL } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="The SE role nobody describes accurately in a job posting — JWM" activePage="writing">
+<BaseLayout
+  title="The SE role nobody describes accurately in a job posting — JWM"
+  description="What a sales engineer's job actually involves: holding technical depth and commercial context at once. Written from the SE seat."
+  activePage="writing"
+>
 
   <article class="post">
 
@@ -64,7 +69,7 @@ const base = import.meta.env.BASE_URL;
       <aside class="post-sidebar">
         <div class="sidebar-block">
           <p class="sidebar-label">About this post</p>
-          <p class="sidebar-text">Written from several years in the SE seat — across recruiting tech, point-of-sale, and subscription e-commerce. The translation problem is real regardless of the industry.</p>
+          <p class="sidebar-text">Written from the SE seat, and from years in support and implementation before it.</p>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-label">Filed under</p>
@@ -77,7 +82,7 @@ const base = import.meta.env.BASE_URL;
         <div class="sidebar-block">
           <p class="sidebar-label">Related reading</p>
           <a href={`${base}writing/cosell-coordination`} class="sidebar-link">Co-selling is a coordination problem, not a relationship problem →</a>
-          <a href={`${base}writing/colorful-resume`} class="sidebar-link">The colorful resume advantage →</a>
+          <a href={`${base}writing/subscription-harder`} class="sidebar-link">Why subscription commerce is harder than it looks from the outside →</a>
         </div>
       </aside>
 
@@ -87,7 +92,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="post-footer">
     <a href={`${base}writing`} class="post-footer__back">← All writing</a>
-    <a href="mailto:jmuhlenberg16@yahoo.com" class="post-footer__cta">Get notified when new posts go up →</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
   </div>
 
 </BaseLayout>
@@ -198,4 +203,15 @@ const base = import.meta.env.BASE_URL;
   }
   .post-footer__back:hover,
   .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
 </style>

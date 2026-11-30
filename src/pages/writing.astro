@@ -1,16 +1,58 @@
 ---
+import { EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL;
 
 const posts = [
   {
+    slug: 'subscription-harder',
+    title: 'Why subscription commerce is harder than it looks from the outside',
+    topic: 'Billing & payments architecture',
+    length: '8 min read',
+    featured: true,
+    desc: 'Everyone has noticed that subscription brands make it easy to sign up and hard to cancel. But the technical and operational complexity underneath a well-run subscription program is genuinely underappreciated.',
+    outline: [
+      'What "just add a subscribe and save button" actually involves',
+      'The payment infrastructure layer most merchants don\'t think about until it breaks',
+      'Why migration between subscription platforms is so expensive and risky',
+      'What good subscription infrastructure actually looks like from the inside',
+    ],
+  },
+  {
+    slug: 'cosell-coordination',
+    title: 'Co-selling is a coordination problem, not a relationship problem',
+    topic: 'Sales engineering',
+    length: '6 min read',
+    featured: false,
+    desc: 'Most co-sell advice focuses on building strong partner relationships. That matters. But the deals that stall don\'t stall because the relationship is bad — they stall because two teams showed up to a merchant call with different answers.',
+    outline: [
+      'Why vendor misalignment in front of a merchant is so expensive',
+      'The pre-call alignment habit that changes everything',
+      'How to handle genuine disagreements between partner teams',
+      'What "one voice" actually looks like in a multi-vendor deal',
+    ],
+  },
+  {
+    slug: 'se-role',
+    title: 'The SE role nobody describes accurately in a job posting',
+    topic: 'Sales engineering',
+    length: '6 min read',
+    featured: false,
+    desc: 'Job descriptions for sales engineers oscillate between "technically deep" and "great communicator" without ever explaining what it actually feels like to hold both simultaneously under pressure.',
+    outline: [
+      'What the job description says vs. what Tuesday actually looks like',
+      'The moment you realize you\'re a translator, not a technologist',
+      'Why the best SEs think in business outcomes first, features second',
+      'How to know if you\'re cut out for it (honest version)',
+    ],
+  },
+  {
     slug: 'discount-ceiling',
     title: 'Why your discount structure is quietly telling customers to order less',
     topic: 'Subscription economics',
     length: '8 min read',
-    featured: true,
-    ready: true,
+    featured: false,
     desc: 'Most quantity-based discount schemes have a ceiling problem nobody notices until you map it in a spreadsheet. The moment your discount stops growing with order size, you\'ve accidentally trained your best customers to stop at the wrong number.',
     outline: [
       'The discount ceiling problem — what it is and why it\'s invisible',
@@ -21,27 +63,11 @@ const posts = [
     ],
   },
   {
-    slug: 'se-role',
-    title: 'The SE role nobody describes accurately in a job posting',
-    topic: 'Sales engineering',
-    length: '6 min read',
-    featured: false,
-    ready: true,
-    desc: 'Job descriptions for sales engineers oscillate between "technically deep" and "great communicator" without ever explaining what it actually feels like to hold both simultaneously under pressure.',
-    outline: [
-      'What the job description says vs. what Tuesday actually looks like',
-      'The moment you realize you\'re a translator, not a technologist',
-      'Why the best SEs think in business outcomes first, features second',
-      'How to know if you\'re cut out for it (honest version)',
-    ],
-  },
-  {
     slug: 'churn-product-problem',
     title: 'Churn is a product problem wearing a retention costume',
     topic: 'Subscription economics',
     length: '7 min read',
     featured: false,
-    ready: true,
     desc: 'Most subscription businesses treat churn as a retention problem to be solved with better cancellation flows and win-back emails. Some of it is. But the churn that actually kills you is a product problem.',
     outline: [
       'The two types of churn and why only one responds to retention tactics',
@@ -51,57 +77,11 @@ const posts = [
     ],
   },
   {
-    slug: 'chairlifts',
-    title: 'What a year fixing chairlifts taught me about systems thinking',
-    topic: 'Career & personal growth',
-    length: '5 min read',
-    featured: false,
-    ready: false,
-    desc: 'I spent a season as a lift operator and mechanic at Beaver Creek — a deliberate career detour that looked like a step back and turned out to be the most useful year of my professional development.',
-    outline: [
-      'Why I left a recruiting career to fix machinery at altitude',
-      'What mechanical systems teach you that software systems don\'t',
-      'The clarity that only comes from stepping fully off the treadmill',
-      'How I think about deliberate career pivots now',
-    ],
-  },
-  {
-    slug: 'cosell-coordination',
-    title: 'Co-selling is a coordination problem, not a relationship problem',
-    topic: 'Business strategy',
-    length: '6 min read',
-    featured: false,
-    ready: true,
-    desc: 'Most co-sell advice focuses on building strong partner relationships. That matters. But the deals that stall don\'t stall because the relationship is bad — they stall because two teams showed up to a merchant call with different answers.',
-    outline: [
-      'Why vendor misalignment in front of a merchant is so expensive',
-      'The pre-call alignment habit that changes everything',
-      'How to handle genuine disagreements between partner teams',
-      'What "one voice" actually looks like in a multi-vendor deal',
-    ],
-  },
-  {
-    slug: 'colorful-resume',
-    title: 'The colorful resume advantage',
-    topic: 'Career & personal growth',
-    length: '5 min read',
-    featured: false,
-    ready: false,
-    desc: 'I\'ve worked in government software sales, technical recruiting, ski lift mechanics, point-of-sale support, commercial construction project management, and subscription e-commerce. The non-linear path used to feel like something to explain away.',
-    outline: [
-      'Why the through-line only becomes visible looking backward',
-      'What each "detour" actually gave me that the straight path wouldn\'t have',
-      'How non-linear experience creates pattern recognition linear careers miss',
-      'The case for trusting the detour while you\'re still in it',
-    ],
-  },
-  {
     slug: 'aov-vanity',
     title: 'AOV is a vanity metric until you understand what drives it',
-    topic: 'Product & market analysis',
+    topic: 'Subscription economics',
     length: '7 min read',
     featured: false,
-    ready: true,
     desc: 'Average order value is one of the most cited subscription metrics and one of the least understood. A rising AOV can mean your customers are buying more — or that your lower-value customers churned.',
     outline: [
       'The two AOV stories that look identical in a dashboard',
@@ -110,54 +90,39 @@ const posts = [
       'What a healthy AOV trend actually looks like',
     ],
   },
-  {
-    slug: 'subscription-harder',
-    title: 'Why subscription commerce is harder than it looks from the outside',
-    topic: 'Tech observations',
-    length: '8 min read',
-    featured: false,
-    ready: true,
-    desc: 'Everyone has noticed that subscription brands make it easy to sign up and hard to cancel. But the technical and operational complexity underneath a well-run subscription program is genuinely underappreciated.',
-    outline: [
-      'What "just add a subscribe and save button" actually involves',
-      'The payment infrastructure layer most merchants don\'t think about until it breaks',
-      'Why migration between subscription platforms is so expensive and risky',
-      'What good subscription infrastructure actually looks like from the inside',
-    ],
-  },
 ];
 
 const featured = posts.find(p => p.featured);
 const rest = posts.filter(p => !p.featured);
 
-const topics = ['All', 'Subscription economics', 'Sales engineering', 'Business strategy', 'Career & personal growth', 'Tech observations', 'Product & market analysis'];
+const topics = ['All', 'Billing & payments architecture', 'Sales engineering', 'Subscription economics'];
 
 function postHref(post) {
-  return post.ready ? `${base}writing/${post.slug}` : `${base}coming-soon`;
+  return `${base}writing/${post.slug}`;
 }
 ---
 
 <BaseLayout
   title="Writing — John Muhlenberg"
-  description="Essays on subscription economics, sales engineering, and business strategy by John Muhlenberg, Sales Engineer at Recharge."
+  description="Writing on billing and payments architecture, sales engineering, and subscription economics, from a Sales Engineer at Recharge."
   activePage="writing"
 >
 
   <header class="page-header grid-overlay">
     <p class="eyebrow">Essays &amp; observations</p>
     <h1 class="page-title">Writing</h1>
-    <p class="page-desc">Short and medium-length posts on subscription economics, sales engineering, business strategy, and the career stuff nobody talks about honestly enough.</p>
+    <p class="page-desc">Notes on billing and payments architecture — what happens between a charge, a shipment, and access — plus sales engineering and the economics of subscription programs. Short to medium length, drawn from real deals.</p>
   </header>
 
   <div class="filter-bar">
     <span class="filter-label">Filter</span>
     {topics.map((t, i) => (
-      <button class:list={['filter-btn', { active: i === 0 }]}>{t}</button>
+      <button type="button" data-filter={t} class:list={['filter-btn', { active: i === 0 }]}>{t}</button>
     ))}
   </div>
 
   {featured && (
-    <a href={postHref(featured)} class="featured-post">
+    <a href={postHref(featured)} class="featured-post" data-topic={featured.topic}>
       <div class="featured-left">
         <p class="featured-eyebrow">
           Featured <span class="featured-tag">— {featured.topic} · {featured.length}</span>
@@ -180,7 +145,7 @@ function postHref(post) {
 
   <div class="posts-grid">
     {rest.map((post, i) => (
-      <a href={postHref(post)} class:list={['post-card', { 'post-card--wide': i === rest.length - 1 && rest.length % 2 !== 0 }]}>
+      <a href={postHref(post)} data-topic={post.topic} class:list={['post-card', { 'post-card--wide': i === rest.length - 1 && rest.length % 2 !== 0 }]}>
         <div class="post-meta">
           <span class="post-topic">{post.topic}</span>
           <span class="post-dot"></span>
@@ -203,21 +168,37 @@ function postHref(post) {
 
   <div class="topics-footer">
     <p class="topics-label mono-label">What I write about</p>
-    <p class="topics-desc">These posts sit at the intersection of <strong>subscription economics, sales engineering craft, and business strategy</strong> — with occasional detours into career thinking and tech observations. Nothing is written to be safe or generic. Posts are short to medium length — long enough to be useful, short enough to finish on a lunch break.</p>
+    <p class="topics-desc">These posts sit at the intersection of <strong>billing and payments architecture, sales engineering, and subscription economics</strong>. Nothing is written to be safe or generic. Posts are short to medium length — long enough to be useful, short enough to finish on a lunch break.</p>
   </div>
 
   <div class="subscribe-section">
     <div>
       <h2 class="subscribe-heading">New posts, <em>when they're ready.</em></h2>
-      <p class="subscribe-sub">No cadence, no newsletter fluff. Just a heads-up when something new goes up that's worth reading.</p>
+      <p class="subscribe-sub">Email me if you'd like a heads-up when something new goes up.</p>
     </div>
     <div class="subscribe-action">
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="btn-primary">Get notified</a>
-      <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
+      <a href={`mailto:${EMAIL}`} class="btn-primary">Email me</a>
     </div>
   </div>
 
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var items = document.querySelectorAll('[data-topic]');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var topic = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        items.forEach(function (el) {
+          var show = topic === 'All' || el.getAttribute('data-topic') === topic;
+          el.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
 
 <style>
   .page-header {
@@ -338,5 +319,21 @@ function postHref(post) {
   .subscribe-heading em { font-style: italic; color: var(--accent); }
   .subscribe-sub { font-size: 0.9rem; line-height: 1.75; color: var(--text-secondary); margin-top: 1rem; max-width: 440px; }
   .subscribe-action { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
-  .subscribe-note { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); text-align: right; }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .featured-post { grid-template-columns: 1fr; gap: 2rem; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .topics-footer { grid-template-columns: 1fr; gap: 1rem; }
+    .subscribe-section { grid-template-columns: 1fr; gap: 1.5rem; }
+    .subscribe-action { align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .page-header { padding: 7rem 1.25rem 3rem; }
+    .filter-bar { padding: 1rem 1.25rem; }
+    .featured-post { padding: 2.5rem 1.25rem; }
+    .post-card { padding: 2rem 1.25rem; }
+    .topics-footer { padding: 2rem 1.25rem; }
+    .subscribe-section { padding: 3rem 1.25rem; }
+  }
 </style>

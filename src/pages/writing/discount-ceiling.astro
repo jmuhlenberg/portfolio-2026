@@ -1,9 +1,14 @@
 ---
+import { EMAIL } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Why your discount structure is quietly telling customers to order less — JWM" activePage="writing">
+<BaseLayout
+  title="Why your discount structure is quietly telling customers to order less — JWM"
+  description="Why quantity-based discount tiers that stop growing quietly cap order size, and how to audit and restructure them without hurting existing subscribers."
+  activePage="writing"
+>
 
   <article class="post">
 
@@ -24,7 +29,7 @@ const base = import.meta.env.BASE_URL;
         <section class="post-section">
           <h2>The discount ceiling problem — what it is and why it's invisible</h2>
           <p>Most subscription brands that offer quantity-based discounts think they're doing something smart. Buy more, save more. The logic is intuitive. The execution is usually broken.</p>
-          <p>Here's how it typically plays out. A brand builds a tiered discount structure — something like $10 off for 2 items, $35 off for 3, $76 off for 4 or more. They launch it, it performs reasonably well, and nobody revisits it. The discount becomes part of the furniture.</p>
+          <p>Here's how it typically plays out. A brand builds a tiered discount structure — something like $5 off for 2 items, $12 off for 3, $20 off for 4 or more. They launch it, it performs reasonably well, and nobody revisits it. The discount becomes part of the furniture.</p>
           <p>What nobody notices is what happens at the top of the tier. Once a customer reaches 4 items, the discount doesn't grow anymore. A customer buying 4 products and a customer buying 7 products receive exactly the same dollar discount. From the brand's perspective, this feels like a reasonable cap. From the customer's perspective — if they ever thought about it — it feels like a signal: <em>four is the right answer.</em></p>
           <p>The reason this stays invisible is that most brands never map their discount logic against customer behavior at the item level. They see conversion rates and average order values in aggregate, and those numbers look fine. What they don't see is the quiet behavioral ceiling they've built into their own checkout flow.</p>
         </section>
@@ -64,7 +69,7 @@ const base = import.meta.env.BASE_URL;
           <h2>How to restructure without alienating your existing subscriber base</h2>
           <p>The practical concern most brands raise at this point is reasonable: we have existing subscribers who are used to the current structure. If we change it, do we break their expectations? Do we lose them?</p>
           <p>The answer depends on which direction you're moving. If your restructure increases savings for customers who add more items — which it should, if you're fixing a ceiling problem — then the change is additive for anyone already buying at or above the previous cap. The customers who were buying exactly four items because that was the ceiling now have a reason to buy five or six. Nobody's savings go down.</p>
-          <p>The transition approach that tends to work best is preserving the discount value at the tiers your current subscribers are already on, and extending the incentive beyond that. Keep the $76 off at four items. Add a meaningful per-unit increment for five, six, seven. Let the structure grow rather than replacing it wholesale.</p>
+          <p>The transition approach that tends to work best is preserving the discount value at the tiers your current subscribers are already on, and extending the incentive beyond that. Keep the $20 off at four items. Add a meaningful per-unit increment for five, six, seven. Let the structure grow rather than replacing it wholesale.</p>
           <p>This gives you two things: continuity for your existing base, and a genuine behavioral nudge toward higher quantity. You're not changing the deal your subscribers signed up for. You're extending it in their favor.</p>
           <p>One final note: when you make this change, communicate it. A brief, clear message to your subscriber base — "we've updated our discount structure to reward larger orders more consistently" — does two things. It demonstrates that you're paying attention to how your program works. And it gives your customers a reason to look at the cart again with fresh eyes.</p>
           <p>The ceiling problem is quiet. The fix doesn't have to be.</p>
@@ -98,7 +103,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="post-footer">
     <a href={`${base}writing`} class="post-footer__back">← All writing</a>
-    <a href="mailto:jmuhlenberg16@yahoo.com" class="post-footer__cta">Get notified when new posts go up →</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
   </div>
 
 </BaseLayout>
@@ -209,4 +214,15 @@ const base = import.meta.env.BASE_URL;
   }
   .post-footer__back:hover,
   .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
 </style>

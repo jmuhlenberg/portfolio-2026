@@ -1,15 +1,20 @@
 ---
+import { EMAIL } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Co-selling is a coordination problem, not a relationship problem — JWM" activePage="writing">
+<BaseLayout
+  title="Co-selling is a coordination problem, not a relationship problem — JWM"
+  description="Co-sell deals stall when two vendors give a client different answers. A pre-call alignment habit for billing and payments architecture decisions."
+  activePage="writing"
+>
 
   <article class="post">
 
     <header class="post-header">
       <div class="post-header__meta">
-        <span class="post-topic">Business strategy</span>
+        <span class="post-topic">Sales engineering</span>
         <span class="post-dot"></span>
         <span class="post-length">6 min read</span>
       </div>
@@ -32,8 +37,8 @@ const base = import.meta.env.BASE_URL;
         <section class="post-section">
           <h2>The pre-call alignment habit that changes everything</h2>
           <p>The single highest-leverage habit I've built in co-sell work is simple: never walk into a merchant-facing meeting without a dedicated sync with your partner team first. Not a quick Slack message. A real conversation where you work through the hard question together before the merchant is in the room.</p>
-          <p>On the PRN Vision engagement — a two-brand healthcare migration co-sold with Shopify Professional Services — the payment gateway question was the defining technical constraint of the deal. Cybersource couldn't be directly imported by Shopify. There were multiple possible paths forward, and reasonable people on both sides had different initial instincts about which one to recommend.</p>
-          <p>We resolved it before we ever sat down with the merchant. A dedicated Shopify-Recharge alignment call, focused entirely on the gateway question, where we stress-tested the options against each other and arrived at a unified recommendation. By the time we were in front of PRN, there was one answer. One rationale. No hedging, no "well, from Shopify's perspective..." and "from Recharge's perspective..." Just: here's what we recommend, here's why, here's the phasing.</p>
+          <p>On a two-brand supplement migration co-sold with Shopify Professional Services, the payment gateway question was the defining technical constraint of the deal. Cybersource couldn't be directly imported by Shopify. There were multiple possible paths forward, and reasonable people on both sides had different initial instincts about which one to recommend.</p>
+          <p>We resolved it before we ever sat down with the merchant. A dedicated Shopify-Recharge alignment call, focused entirely on the gateway question, where we stress-tested the options against each other and arrived at a unified recommendation. By the time we were in front of the client, there was one answer. One rationale. No hedging, no "well, from Shopify's perspective..." and "from Recharge's perspective..." Just: here's what we recommend, here's why, here's the phasing.</p>
           <p>That preparation is invisible to the merchant. It should be. They're not paying to watch two vendors coordinate in real time — they're paying for the output of that coordination delivered cleanly and with confidence.</p>
         </section>
 
@@ -63,11 +68,11 @@ const base = import.meta.env.BASE_URL;
       <aside class="post-sidebar">
         <div class="sidebar-block">
           <p class="sidebar-label">About this post</p>
-          <p class="sidebar-text">Drawn from direct co-sell experience with Shopify Professional Services across multiple enterprise deals — including PRN Vision and FASTer Way to Fat Loss.</p>
+          <p class="sidebar-text">Drawn from direct co-sell experience with Shopify Professional Services across multiple enterprise deals — including a two-brand supplement migration and a coaching-based wellness program.</p>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-label">Filed under</p>
-          <p class="sidebar-tag">Business strategy</p>
+          <p class="sidebar-tag">Sales engineering</p>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-label">Read time</p>
@@ -86,7 +91,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="post-footer">
     <a href={`${base}writing`} class="post-footer__back">← All writing</a>
-    <a href="mailto:jmuhlenberg16@yahoo.com" class="post-footer__cta">Get notified when new posts go up →</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
   </div>
 
 </BaseLayout>
@@ -197,4 +202,15 @@ const base = import.meta.env.BASE_URL;
   }
   .post-footer__back:hover,
   .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
 </style>

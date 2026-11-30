@@ -4,14 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="How I Think — John Muhlenberg"
-  description="Mental models for discovery, technical evaluation, and translating subscription complexity into commercial decisions."
+  description="Seven working rules for technical sales: separate the ask from the problem, know when to walk away, write options down with irreversibility flagged, use existing functionality first, set decision gates before signing, draw the blueprint-vs-build line, and review options live."
   activePage="thinking"
 >
 
   <header class="page-header grid-overlay">
-    <p class="eyebrow">Frameworks &amp; mental models</p>
+    <p class="eyebrow">Working rules</p>
     <h1 class="page-title">How I <em>think</em></h1>
-    <p class="page-desc">These aren't slides I show prospects. They're the actual models running in the background when I'm running discovery, building a POC, or helping a stakeholder make a decision.</p>
+    <p class="page-desc">These aren't slides I show prospects. They're the rules I've settled into while running technical discovery, designing billing and payments architecture, and handing deals to implementation. A few of them I learned the hard way.</p>
   </header>
 
   <div class="frameworks">
@@ -20,186 +20,230 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="fw-block">
       <div class="fw-meta">
         <p class="fw-num">01</p>
-        <h2 class="fw-name">The <em>surface &amp; depth</em> discovery model</h2>
+        <h2 class="fw-name">Separate the <em>ask</em> from the problem</h2>
         <span class="fw-tag">Discovery</span>
-        <p class="fw-summary">Most discovery stalls at the surface. I run two tracks simultaneously — the stated problem and the structural one underneath it.</p>
+        <p class="fw-summary">Requirements usually arrive as feature requests. I'm listening for the problem underneath, and for who will have to build and run whatever we decide.</p>
       </div>
       <div class="fw-body">
-        <p class="prose">The first 10 minutes of any discovery call are almost always the same: pain stated as a feature request. "We need better reporting." "Our checkout flow is broken." I've learned that the real question isn't what they're asking for — it's why now, and what breaks if nothing changes. That second question is where the deal actually lives.</p>
         <div class="step-flow">
           <div class="step-item">
             <span class="step-num">01</span>
             <div class="step-content">
-              <p class="step-title">Capture the stated problem</p>
-              <p class="step-detail">Let them fully articulate the surface issue without interruption. Resist the urge to jump to solution mode.</p>
+              <p class="step-title">Capture the stated ask</p>
+              <p class="step-detail">Without jumping to a solution.</p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">02</span>
             <div class="step-content">
-              <p class="step-title">Map the downstream impact</p>
-              <p class="step-detail">Ask: what breaks, slows down, or costs money if this problem goes unsolved for another 6 months? This surfaces the structural issue.</p>
+              <p class="step-title">Ask what's automated today and what's managed by hand</p>
+              <p class="step-detail">That one question surfaces most of the real scope.</p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">03</span>
             <div class="step-content">
-              <p class="step-title">Identify the internal champion</p>
-              <p class="step-detail">Who loses sleep over this problem? That person is my real audience — not always the economic buyer.</p>
+              <p class="step-title">Ask early who will build and operate the solution</p>
+              <p class="step-detail">In-house developers, an agency, or nobody. It changes what's realistic.</p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">04</span>
             <div class="step-content">
-              <p class="step-title">Anchor to a measurable outcome</p>
-              <p class="step-detail">Before ending the call, I get agreement on what "solved" looks like in numbers. No metric = no deal.</p>
+              <p class="step-title">Agree on what "working" means technically</p>
+              <p class="step-detail">Before designing anything.</p>
             </div>
           </div>
-        </div>
-        <div class="quote-block">
-          <p class="quote-text">"The surface problem gets you a meeting. The structural problem gets you a deal."</p>
-          <p class="quote-attr">A rule I work by</p>
         </div>
       </div>
     </div>
 
-    <!-- 02 POC -->
+    <!-- 02 WALK AWAY -->
     <div class="fw-block">
       <div class="fw-meta">
         <p class="fw-num">02</p>
-        <h2 class="fw-name">The <em>four-gate</em> POC framework</h2>
-        <span class="fw-tag">Technical evaluation</span>
-        <p class="fw-summary">A POC that doesn't have clear success criteria is just a demo with extra steps. I gate every evaluation against four checkpoints.</p>
+        <h2 class="fw-name">Know when to <em>walk away</em></h2>
+        <span class="fw-tag">Qualification</span>
+        <p class="fw-summary">A bad fit admitted in discovery beats a failed implementation.</p>
       </div>
       <div class="fw-body">
-        <p class="prose">A POC is the most expensive thing in a sales cycle — it consumes engineering time, AE time, and prospect goodwill. I treat it like a product sprint: scoped, timeboxed, and evaluated against agreed-upon criteria. If a gate fails, we diagnose before moving forward — not after.</p>
-        <div class="poc-stages">
-          <div class="poc-stage">
-            <p class="poc-stage-num">G1</p>
-            <p class="poc-stage-title">Scope lock</p>
-            <p class="poc-stage-detail">Written agreement on what we're proving, what we're not, and how we'll know it worked.</p>
+        <p class="prose">Some requirements are hard limits: a platform constraint that can't be configured around, or a need the client can't staff or fund. I disqualify on those early and say so plainly, because the cost of finding out later lands on the client and on whoever inherits the implementation.</p>
+        <div class="step-flow">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <p class="step-title">Name the hard limits</p>
+              <p class="step-detail">Platform constraints, and requirements the client can't staff or fund. These aren't negotiable in the sales cycle.</p>
+            </div>
           </div>
-          <div class="poc-stage">
-            <p class="poc-stage-num">G2</p>
-            <p class="poc-stage-title">Technical fit</p>
-            <p class="poc-stage-detail">API, webhook, and integration architecture validated. Blockers surfaced early, not at close.</p>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <p class="step-title">Say the bad fit out loud</p>
+              <p class="step-detail">In discovery, not after signature. Short-term discomfort beats a failed implementation.</p>
+            </div>
           </div>
-          <div class="poc-stage">
-            <p class="poc-stage-num">G3</p>
-            <p class="poc-stage-title">Business case</p>
-            <p class="poc-stage-detail">POC results translated into ROI language. Revenue impact, time saved, risk reduced.</p>
-          </div>
-          <div class="poc-stage">
-            <p class="poc-stage-num">G4</p>
-            <p class="poc-stage-title">Stakeholder sign-off</p>
-            <p class="poc-stage-detail">Executive sponsor confirms the outcome maps to their strategic priority before we move to procurement.</p>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <p class="step-title">Disagree on the record, then document the gap</p>
+              <p class="step-detail">When I disagree with a call to pursue or drop a deal, I say so. Then I document the gap for Product.</p>
+            </div>
           </div>
         </div>
-        <p class="prose">Tools I lean on at each gate: Postman for API validation, JSON/webhook tracing for integration debugging, and AI-assisted workflow prototyping to accelerate demo builds when time is short.</p>
       </div>
     </div>
 
-    <!-- 03 TRANSLATION -->
+    <!-- 03 OPTIONS IN WRITING -->
     <div class="fw-block">
       <div class="fw-meta">
         <p class="fw-num">03</p>
-        <h2 class="fw-name">The <em>translation layer</em> model</h2>
-        <span class="fw-tag">Complexity translation</span>
-        <p class="fw-summary">Technical depth is worthless if the buyer can't act on it. I run a mental translation between what the architecture means and what it costs or enables.</p>
+        <h2 class="fw-name">Options <em>in writing,</em> irreversibility flagged</h2>
+        <span class="fw-tag">Solution design</span>
+        <p class="fw-summary">For any non-trivial requirement, I write up the options and mark the choices that are hard to undo.</p>
       </div>
       <div class="fw-body">
-        <p class="prose">The biggest failure mode for SEs is pitching to the wrong altitude. Engineering stakeholders want API specs and integration docs. C-suite stakeholders want risk reduction and revenue upside. I maintain two running narratives in every deal and switch between them depending on who's in the room.</p>
-        <div class="translation-model">
-          <div class="tm-col">
-            <p class="tm-col-label">Technical reality</p>
-            <div class="tm-item"><strong>Webhook-based event triggers</strong>Real-time subscription lifecycle events fired on state change</div>
-            <div class="tm-item"><strong>SDK abstraction layer</strong>Pre-built methods reducing custom integration code by ~60%</div>
-            <div class="tm-item"><strong>Idempotent API design</strong>Duplicate event handling without double-processing risk</div>
+        <p class="prose">A recommendation is only useful if the client can see what it was weighed against. For any non-trivial requirement I write up two to four options with their tradeoffs and recommend one. I also mark which choices are hard to undo, such as a catalog restructure, because those deserve a slower decision than the ones you can reverse next quarter.</p>
+        <div class="poc-stages">
+          <div class="poc-stage">
+            <p class="poc-stage-num">01</p>
+            <p class="poc-stage-title">2–4 options</p>
+            <p class="poc-stage-detail">Each written up with its tradeoffs, not just the one I prefer.</p>
           </div>
-          <div class="tm-bridge">
-            <span class="tm-arrow">→</span>
-            <p class="tm-bridge-label">Translation layer</p>
-            <span class="tm-arrow">→</span>
+          <div class="poc-stage">
+            <p class="poc-stage-num">02</p>
+            <p class="poc-stage-title">One recommendation</p>
+            <p class="poc-stage-detail">I pick one and give the reasoning, rather than leaving the client to sort it out.</p>
           </div>
-          <div class="tm-col">
-            <p class="tm-col-label">Business outcome</p>
-            <div class="tm-item"><strong>Faster retention response</strong>Churn triggers actioned in real time, not next-day batch</div>
-            <div class="tm-item"><strong>Lower implementation cost</strong>Weeks of engineering time reclaimed for product priorities</div>
-            <div class="tm-item"><strong>Reduced revenue leakage</strong>Failed payments handled reliably without manual intervention</div>
+          <div class="poc-stage">
+            <p class="poc-stage-num">03</p>
+            <p class="poc-stage-title">Irreversibility flagged</p>
+            <p class="poc-stage-detail">Hard-to-undo choices are marked explicitly, e.g. a catalog restructure.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 04 STAKEHOLDER -->
+    <!-- 04 EXISTING FUNCTIONALITY -->
     <div class="fw-block">
       <div class="fw-meta">
         <p class="fw-num">04</p>
-        <h2 class="fw-name">The <em>multi-thread</em> stakeholder map</h2>
-        <span class="fw-tag">Deal strategy</span>
-        <p class="fw-summary">Single-threaded deals die. I map every evaluation to at least three stakeholder types and make sure each one has a reason to say yes.</p>
+        <h2 class="fw-name">Existing functionality <em>before</em> custom builds</h2>
+        <span class="fw-tag">Architecture</span>
+        <p class="fw-summary">Fewer moving parts wins.</p>
       </div>
       <div class="fw-body">
-        <p class="prose">Enterprise deals rarely fail on technical merit — they stall on organizational dynamics. Someone important wasn't included, two teams have competing priorities, or the economic buyer only hears the cost story. I map stakeholders in a 2x2 of influence vs. urgency, then make sure I have a compelling narrative for every quadrant.</p>
-        <div class="matrix-grid">
-          <div class="matrix-cell">
-            <p class="matrix-cell-label">High influence · Low urgency</p>
-            <p class="matrix-cell-title">Strategic sponsor</p>
-            <p class="matrix-cell-desc">Needs to see long-term fit and executive alignment. Not day-to-day, but can unblock anything.</p>
+        <p class="prose">Before designing anything custom, I look for a way to get the behavior from what the platform already does. A custom build is something the client has to run, monitor, and explain to the next engineer. An existing capability isn't.</p>
+        <div class="translation-model">
+          <div class="tm-col">
+            <p class="tm-col-label">Custom route</p>
+            <div class="tm-item"><strong>One product that changes after the first order</strong>Depends on an automation to swap it, and the automation has to keep working</div>
           </div>
-          <div class="matrix-cell accent-cell">
-            <p class="matrix-cell-label">High influence · High urgency</p>
-            <p class="matrix-cell-title">Economic buyer</p>
-            <p class="matrix-cell-desc">Owns the budget and feels the pain acutely. Primary target for ROI narrative and risk story.</p>
+          <div class="tm-bridge">
+            <span class="tm-arrow">→</span>
+            <p class="tm-bridge-label">Fewer moving parts</p>
+            <span class="tm-arrow">→</span>
           </div>
-          <div class="matrix-cell">
-            <p class="matrix-cell-label">Low influence · Low urgency</p>
-            <p class="matrix-cell-title">Technical evaluator</p>
-            <p class="matrix-cell-desc">Validates feasibility. Needs proof points, not pitches. Win them with documentation and POC quality.</p>
-          </div>
-          <div class="matrix-cell">
-            <p class="matrix-cell-label">Low influence · High urgency</p>
-            <p class="matrix-cell-title">Internal champion</p>
-            <p class="matrix-cell-desc">Closest to the problem. Often drives the deal internally. Equip them to sell up the org.</p>
+          <div class="tm-col">
+            <p class="tm-col-label">Existing functionality</p>
+            <div class="tm-item"><strong>A $0 shippable product plus a recurring service product</strong>Removed the automation dependency and kept ERP SKU mappings stable</div>
           </div>
         </div>
-        <p class="prose">The goal is never to convince one person. It's to make sure everyone in the room has already convinced themselves before the final call.</p>
+        <p class="prose">That's how I modeled a hardware rental: the device ships once as a $0 product, and a separate recurring service product carries the billing.</p>
       </div>
     </div>
 
-    <!-- 05 ARCHITECTURE -->
+    <!-- 05 DECISION GATES -->
     <div class="fw-block">
       <div class="fw-meta">
         <p class="fw-num">05</p>
-        <h2 class="fw-name">The <em>scalable architecture</em> first principle</h2>
-        <span class="fw-tag">Technical strategy</span>
-        <p class="fw-summary">I don't design integrations to close deals. I design them to survive the first year of production traffic and a 3x headcount change.</p>
+        <h2 class="fw-name">Decision gates <em>before signing</em></h2>
+        <span class="fw-tag">Deal strategy</span>
+        <p class="fw-summary">If a choice decides whether custom services are needed, the client makes it before the contract, not after.</p>
       </div>
       <div class="fw-body">
-        <p class="prose">The fastest way to lose a customer post-close is to architect something that breaks at scale. I evaluate every integration decision against two timeframes: what gets this live, and what keeps this healthy. They're often different answers — and acknowledging that tension builds more trust with engineering teams than pretending it doesn't exist.</p>
+        <p class="prose">Some early decisions quietly determine the size of the project. I put those in front of the client as an explicit choice with a deadline of "before we sign," so scope and cost are agreed while there's still room to change either one.</p>
+        <div class="matrix-grid">
+          <div class="matrix-cell">
+            <p class="matrix-cell-label">Choice A</p>
+            <p class="matrix-cell-title">Percentage-based tiers</p>
+            <p class="matrix-cell-desc">Fit the existing architecture. No custom services needed.</p>
+          </div>
+          <div class="matrix-cell">
+            <p class="matrix-cell-label">Choice B</p>
+            <p class="matrix-cell-title">Fixed-value tiers</p>
+            <p class="matrix-cell-desc">Need professional services to build. Different scope, different cost.</p>
+          </div>
+        </div>
+        <p class="prose">Either answer can be right. What matters is that the client picks it deliberately, before the contract.</p>
+      </div>
+    </div>
+
+    <!-- 06 BLUEPRINT VS BUILD -->
+    <div class="fw-block">
+      <div class="fw-meta">
+        <p class="fw-num">06</p>
+        <h2 class="fw-name">Blueprint <em>vs.</em> build</h2>
+        <span class="fw-tag">Scope</span>
+        <p class="fw-summary">An explicit scope line: what I deliver, what the client builds, and what Implementation owns.</p>
+      </div>
+      <div class="fw-body">
+        <p class="prose">Pre-sales work blurs easily into delivery work. I draw the line in writing so everyone knows where my part ends and who owns each piece after that.</p>
+        <div class="poc-stages">
+          <div class="poc-stage">
+            <p class="poc-stage-num">I DELIVER</p>
+            <p class="poc-stage-title">The blueprint</p>
+            <p class="poc-stage-detail">Architecture, proof of concept, and implementation guide.</p>
+          </div>
+          <div class="poc-stage">
+            <p class="poc-stage-num">CLIENT</p>
+            <p class="poc-stage-title">Builds and operates</p>
+            <p class="poc-stage-detail">The custom pieces the client's team builds and runs themselves.</p>
+          </div>
+          <div class="poc-stage">
+            <p class="poc-stage-num">IMPLEMENTATION</p>
+            <p class="poc-stage-title">Owns it after handoff</p>
+            <p class="poc-stage-detail">The implementation team takes over once the deal is handed off.</p>
+          </div>
+        </div>
+        <p class="prose">Tools I use to build the proof: Postman for API validation, webhook and JSON tracing for integration debugging, and Claude Code and Codex for POC builds.</p>
+      </div>
+    </div>
+
+    <!-- 07 LIVE REVIEW -->
+    <div class="fw-block">
+      <div class="fw-meta">
+        <p class="fw-num">07</p>
+        <h2 class="fw-name">Review options <em>live,</em> not by email</h2>
+        <span class="fw-tag">Handoff · learned the hard way</span>
+        <p class="fw-summary">A document that was sent isn't a document that was understood.</p>
+      </div>
+      <div class="fw-body">
+        <p class="prose">On one deal I emailed a solution-options doc and never walked through it live. A post-checkout requirement, letting customers manage individual bundle components, went uncaptured until after handoff. Nobody had been given a chance to say "wait, what about this?"</p>
         <div class="step-flow">
           <div class="step-item">
-            <span class="step-num">P1</span>
+            <span class="step-num">01</span>
             <div class="step-content">
-              <p class="step-title">Start with failure modes, not features</p>
-              <p class="step-detail">Before scoping the happy path, I map out what happens when things break — API timeouts, webhook retries, partial state.</p>
+              <p class="step-title">Walk through the options live</p>
+              <p class="step-detail">The doc backs up the conversation; it doesn't replace it.</p>
             </div>
           </div>
           <div class="step-item">
-            <span class="step-num">P2</span>
+            <span class="step-num">02</span>
             <div class="step-content">
-              <p class="step-title">Design for the team that isn't here yet</p>
-              <p class="step-detail">The engineer who maintains this integration in 18 months has no context. I build architectures that are self-explanatory under pressure.</p>
-            </div>
-          </div>
-          <div class="step-item">
-            <span class="step-num">P3</span>
-            <div class="step-content">
-              <p class="step-title">Separate time-to-live from time-to-thrive</p>
-              <p class="step-detail">I'm explicit about what's a quick-start implementation vs. a production-grade architecture — and I make sure both get documented.</p>
+              <p class="step-title">Capture post-checkout management requirements before handoff</p>
+              <p class="step-detail">What customers need to do after they buy, such as managing individual bundle components, gets written down explicitly.</p>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- PRINCIPLE -->
+    <div class="principle">
+      <div class="quote-block">
+        <p class="quote-text">"Design the failure paths, not just the happy path."</p>
+        <p class="quote-attr">Learned, not innate. It came from deals where failure modes surfaced late.</p>
       </div>
     </div>
 
@@ -383,7 +427,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .tm-item:last-child { border-bottom: none; }
   .tm-item strong { color: var(--text-primary); font-weight: 500; display: block; font-size: 0.8rem; }
 
-  /* Stakeholder matrix */
+  .principle { padding: 4rem 0 0; max-width: 720px; }
+
+  /* Decision matrix */
   .matrix-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -414,4 +460,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   .accent-cell .matrix-cell-title { color: var(--accent); }
   .matrix-cell-desc { font-size: 0.78rem; line-height: 1.55; color: var(--text-secondary); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .fw-block { grid-template-columns: 1fr; gap: 2rem; }
+    .fw-meta { position: static; }
+  }
+  @media (max-width: 600px) {
+    .page-header { padding: 7rem 1.25rem 3rem; }
+    .frameworks { padding: 0 1.25rem 4rem; }
+    .fw-block { padding: 2.5rem 0; }
+    .poc-stages { flex-direction: column; }
+    .translation-model { grid-template-columns: 1fr; }
+    .tm-bridge { flex-direction: row; min-width: 0; padding: 0.75rem 1rem; border: none; }
+    .tm-arrow { transform: rotate(90deg); }
+    .matrix-grid { grid-template-columns: 1fr; }
+    .principle { padding-top: 2.5rem; }
+  }
 </style>

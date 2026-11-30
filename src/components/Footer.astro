@@ -24,4 +24,9 @@ const year = new Date().getFullYear();
     color: var(--text-muted);
     text-transform: uppercase;
   }
+
+  /* Mobile (375px) */
+  @media (max-width: 600px) {
+    .footer { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.5rem 1.25rem; }
+  }
 </style>

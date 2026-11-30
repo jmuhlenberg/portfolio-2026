@@ -1,15 +1,20 @@
 ---
+import { EMAIL } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Why subscription commerce is harder than it looks from the outside — JWM" activePage="writing">
+<BaseLayout
+  title="Why subscription commerce is harder than it looks from the outside — JWM"
+  description="What a subscribe-and-save button hides: dunning, payment tokens, gateway migrations, and why moving between subscription platforms is expensive and risky."
+  activePage="writing"
+>
 
   <article class="post">
 
     <header class="post-header">
       <div class="post-header__meta">
-        <span class="post-topic">Tech observations</span>
+        <span class="post-topic">Billing &amp; payments architecture</span>
         <span class="post-dot"></span>
         <span class="post-length">8 min read</span>
       </div>
@@ -34,7 +39,7 @@ const base = import.meta.env.BASE_URL;
           <p>Of all the layers in a subscription stack, payment infrastructure is the one that most consistently surprises brands that haven't run subscriptions before. And it's the one where the consequences of getting it wrong are most immediately felt — in revenue, in customer experience, and in operational overhead.</p>
           <p>The core problem is that recurring billing is fundamentally different from one-time transaction processing. A one-time purchase lives in a moment. A subscription lives across a relationship — one where the payment method can expire, be replaced, be lost, or simply decline on any given cycle. Managing that lifecycle requires dunning logic: a sequence of retry attempts, customer notifications, and escalation paths that determine what happens when a charge fails.</p>
           <p>Bad dunning is expensive in ways that don't always show up immediately. A retry logic that hits a card too aggressively can trigger fraud flags. One that waits too long loses the customer to passive churn before they've even decided to leave. The window between "card declined" and "subscription cancelled" is where a meaningful percentage of subscription revenue lives — and most brands, when they're first building their programs, haven't thought carefully about how to manage it.</p>
-          <p>The migration dimension adds another layer of complexity. When a brand moves from one subscription platform to another — or from one payment processor to another — they're not just moving software. They're moving tokenized payment credentials that live in a specific vault, tied to a specific processor's infrastructure. A migration from Cybersource to Shopify Payments isn't a data export and import. It's a multi-step process involving token portability, PCI compliance requirements, and an estimated 20-30% card loss rate that the brand needs to plan around before they touch a single record.</p>
+          <p>The migration dimension adds another layer of complexity. When a brand moves from one subscription platform to another — or from one payment processor to another — they're not just moving software. They're moving tokenized payment credentials that live in a specific vault, tied to a specific processor's infrastructure. Take a legacy gateway like Cybersource: there was no direct path from it to Shopify Payments. On one migration the route was Cybersource to Braintree as a secondary gateway, with an optional later move to Shopify Payments. That isn't a data export and import. It's a multi-step process involving token portability and PCI compliance requirements, and on that deal we planned around an estimated 20–30% card loss — a deal-specific estimate, not a general rate — before touching a single record.</p>
           <p>I've guided brands through this process. The ones who understood the payment layer going in made different decisions — about timing, about customer communication, about what success looked like in the first 90 days post-migration. The ones who didn't often found themselves surprised by problems that were predictable in advance.</p>
         </section>
 
@@ -64,11 +69,11 @@ const base = import.meta.env.BASE_URL;
       <aside class="post-sidebar">
         <div class="sidebar-block">
           <p class="sidebar-label">About this post</p>
-          <p class="sidebar-text">Drawn from years of pre-sales and solution engineering across subscription brands of every size — from first-time subscription operators to enterprise migrations with hundreds of thousands of active subscribers.</p>
+          <p class="sidebar-text">Drawn from years of pre-sales and solution engineering across subscription brands of every size — from first-time subscription operators to large enterprise migrations.</p>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-label">Filed under</p>
-          <p class="sidebar-tag">Tech observations</p>
+          <p class="sidebar-tag">Billing &amp; payments architecture</p>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-label">Read time</p>
@@ -87,7 +92,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="post-footer">
     <a href={`${base}writing`} class="post-footer__back">← All writing</a>
-    <a href="mailto:jmuhlenberg16@yahoo.com" class="post-footer__cta">Get notified when new posts go up →</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
   </div>
 
 </BaseLayout>
@@ -198,4 +203,15 @@ const base = import.meta.env.BASE_URL;
   }
   .post-footer__back:hover,
   .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
 </style>

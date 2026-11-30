@@ -1,10 +1,11 @@
 ---
+import { EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="About — John Muhlenberg"
-  description="Sales Engineer at Recharge based in Denver, CO. Background in subscription commerce, technical sales, and revenue architecture."
+  description="Sales Engineer at Recharge in Denver. 5+ years across support, implementation, and pre-sales at a subscription billing platform, focused on billing and payments architecture."
   activePage="about"
 >
 
@@ -13,76 +14,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="eyebrow">The person behind the frameworks</p>
       <h1 class="hero-name">John<br><em>Muhlenberg</em></h1>
       <p class="hero-role">Sales Engineer · Recharge · Denver, CO</p>
-      <p class="hero-lede">I grew up just outside DC, moved west, and ended up building a career at the intersection of <strong>technical depth and commercial instinct</strong> — which turns out to be exactly where the most interesting problems live.</p>
+      <p class="hero-lede">I've spent over five years inside a subscription billing platform, from the support queue to implementation to pre-sales, so I design deals around <strong>what actually happens after the contract is signed.</strong></p>
     </div>
     <div class="avatar-frame">
-        <img src={`${import.meta.env.BASE_URL}john.png`} ... />
+        <img src={`${import.meta.env.BASE_URL}john.png`} alt="John Muhlenberg" />
     </div>
   </div>
 
-  <!-- Origin story -->
+  <!-- At Recharge -->
   <div class="section">
-    <p class="section-label mono-label">Origin story</p>
+    <p class="section-label mono-label">At Recharge</p>
     <div class="section-body">
-      <p class="prose">I'll be upfront: my path to sales engineering is not a straight line. I graduated with a degree in <strong>Business Management</strong> and spent the first few years of my career figuring out what I actually wanted — which required trying a lot of things that weren't it.</p>
-      <p class="prose">I started out reselling software to the government. Moved into <strong>technical recruiting</strong>, where I spent enough time inside engineering orgs to realize I wanted to be contributing to the industry, not just placing people in it. That restlessness eventually won. I stepped off the treadmill entirely, headed to <strong>Beaver Creek</strong> for a year, and spent a ski season working as a lift operator and mechanic — probably the best clarity I've ever bought.</p>
-      <div class="pull-quote">"A year fixing chairlifts in Colorado turned out to be the most useful career move I ever made."</div>
-      <p class="prose">I came back with a clearer sense of direction and landed a <strong>support engineer role</strong> at a small point-of-sale company. When that environment wasn't the right fit, I left — and spent time working with a friend on a <strong>commercial interior construction</strong> project management operation. It sharpened skills I still use daily: scoping complex projects, managing stakeholder expectations, and staying organized under pressure.</p>
-      <p class="prose">Then I got married, COVID hit, and the world paused. I used that pause deliberately — completed a <strong>software engineering bootcamp</strong> to sharpen my technical foundations and re-entered the job market with a cleaner story to tell.</p>
+      <p class="prose">I joined Recharge in March 2021 and have worked every stage of the customer lifecycle since.</p>
 
       <div class="career-timeline">
         <div class="career-item">
-          <span class="career-role">Government software</span>
+          <span class="career-role">Support</span>
           <div class="career-detail">
-            <p class="career-title">Software reseller</p>
-            <p class="career-note">First exposure to enterprise sales cycles and procurement complexity.</p>
+            <p class="career-title">Support Engineer</p>
+            <p class="career-note">Joined March 2021. Troubleshooting merchant integrations through API errors, logs, and webhooks. Where I learned how systems actually fail.</p>
           </div>
         </div>
         <div class="career-item">
-          <span class="career-role">Recruiting</span>
+          <span class="career-role">Implementation</span>
           <div class="career-detail">
-            <p class="career-title">Technical recruiter</p>
-            <p class="career-note">Spent enough time inside engineering teams to realize I wanted to be building, not placing.</p>
+            <p class="career-title">Implementation Engineer → Senior Implementation Engineer</p>
+            <p class="career-note">Onboarded clients and ran 72 platform migrations. Where I learned what pre-sales scoping misses.</p>
           </div>
         </div>
         <div class="career-item">
-          <span class="career-role">Sabbatical</span>
+          <span class="career-role">New products</span>
           <div class="career-detail">
-            <p class="career-title">Lift operator &amp; mechanic, Beaver Creek</p>
-            <p class="career-note">A deliberate reset. Traded career momentum for altitude, clarity, and the satisfaction of fixing things with your hands.</p>
-          </div>
-        </div>
-        <div class="career-item">
-          <span class="career-role">Point of sale</span>
-          <div class="career-detail">
-            <p class="career-title">Support engineer</p>
-            <p class="career-note">First real technical role. Learned that environment matters as much as the work itself.</p>
-          </div>
-        </div>
-        <div class="career-item">
-          <span class="career-role">Construction PM</span>
-          <div class="career-detail">
-            <p class="career-title">Project manager, commercial interiors</p>
-            <p class="career-note">Outside tech but inside complexity. Sharpened stakeholder management, scoping, and keeping complicated projects moving.</p>
-          </div>
-        </div>
-        <div class="career-item">
-          <span class="career-role">Bootcamp · COVID</span>
-          <div class="career-detail">
-            <p class="career-title">Software engineering bootcamp</p>
-            <p class="career-note">Used the forced pause to freshen up technical skills and re-enter the industry with sharper fundamentals.</p>
+            <p class="career-title">Senior Implementation Engineer, New Products</p>
+            <p class="career-note">Owned client implementations for the failed-payment recovery product alongside its PM, and led the rollout of a loyalty product: documentation, onboarding, and training for the full 100+ person go-to-market team.</p>
           </div>
         </div>
         <div class="career-item career-item--accent">
-          <span class="career-role">Recharge</span>
+          <span class="career-role">Pre-sales</span>
           <div class="career-detail">
-            <p class="career-title">Support Engineer → Implementation Engineer → Sales Engineer</p>
-            <p class="career-note">Joined in support, leveraged project management instincts into implementation, sought out cross-functional exposure, and found my way into SE — the first role where everything I'd done before finally made sense together.</p>
+            <p class="career-title">Sales Engineer</p>
+            <p class="career-note">December 2024–present. Technical discovery, solution design, and POC builds across multi-system architectures, paired with AEs from the first call.</p>
           </div>
         </div>
       </div>
 
-      <p class="prose">The through-line, looking back, is that every detour taught me something the straight path wouldn't have. Sales engineering is the first role where all of it has been useful at once.</p>
+      <p class="prose">Having spent years on the side of the handoff where implementations break, I scope deals so they survive it.</p>
+    </div>
+  </div>
+
+  <!-- Before that -->
+  <div class="section">
+    <p class="section-label mono-label">Before that</p>
+    <div class="section-body">
+      <p class="prose">The path to Recharge wasn't straight. I studied <strong>Business Management</strong>, sold software to government buyers, worked as a technical recruiter, spent a season as a lift operator and mechanic at Beaver Creek, did support engineering at a point-of-sale company, ran project management for a commercial-interiors contractor, and completed a software engineering bootcamp. Each one gave me something I still use: patience with procurement, a feel for how engineering teams work, respect for machinery that has to run every day, and the habit of scoping before building.</p>
+      <div class="pull-quote">"Every job I've had taught me the same lesson from a different angle: systems fail at the handoffs."</div>
     </div>
   </div>
 
@@ -112,6 +97,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </div>
 
+  <!-- Problems I like -->
+  <div class="section">
+    <p class="section-label mono-label">Problems I like working on</p>
+    <div class="section-body">
+      <p class="prose"><strong>Billing and payments logic:</strong> what happens between a charge, a shipment, and access.</p>
+      <p class="prose"><strong>Moving data and payment credentials between systems</strong> without losing anything.</p>
+      <p class="prose"><strong>Turning a platform constraint into a design that works.</strong></p>
+      <p class="prose"><strong>Building the proof of concept myself,</strong> with AI coding tools, so the conversation starts from something real.</p>
+    </div>
+  </div>
+
   <!-- Outside of work -->
   <div class="section">
     <p class="section-label mono-label">Outside of work</p>
@@ -119,71 +115,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="prose">I grew up in <strong>northern Virginia</strong>, about 30 miles outside DC — close enough to absorb the city's energy, far enough to spend weekends in the Blue Ridge. The East Coast will always feel like home.</p>
 
       <p class="subsection-label">Sports</p>
-      <p class="prose">Finding the right sport took trial and error. T-ball, soccer — the usual childhood attempts. Nothing stuck until I convinced my parents to let me try <strong>roller hockey</strong>. I picked it up quickly enough to be invited to try out for the <strong>USA Juniors inline hockey team</strong> — but pivoted to ice hockey instead, which reset the learning curve almost entirely. I worked up from house league to travel hockey and competed against junior-level teams. In high school I picked up <strong>lacrosse</strong> — the edge work and hand-eye coordination transferred from hockey faster than expected. In total: hockey for roughly <strong>15 years</strong>, lacrosse for <strong>8</strong>.</p>
-
-      <div class="sport-timeline">
-        <div class="sport-item">
-          <span class="sport-label">Early years</span>
-          <div class="sport-detail">
-            <p class="sport-title">T-ball, soccer, experimenting</p>
-            <p class="sport-note">The standard youth sports circuit. Nothing wrong with any of it — just not the thing that clicked.</p>
-          </div>
-        </div>
-        <div class="sport-item">
-          <span class="sport-label">Roller hockey</span>
-          <div class="sport-detail">
-            <p class="sport-title">The gateway sport</p>
-            <p class="sport-note">Lower barrier to entry, faster skill development than expected. Invited to try out for USA Juniors inline — chose to pivot to ice instead.</p>
-          </div>
-        </div>
-        <div class="sport-item">
-          <span class="sport-label">Ice hockey · 15 yrs</span>
-          <div class="sport-detail">
-            <p class="sport-title">House league → travel → junior-level competition</p>
-            <p class="sport-note">Started from scratch on ice and worked up through every level. The most formative athletic experience I've had.</p>
-          </div>
-        </div>
-        <div class="sport-item">
-          <span class="sport-label">Lacrosse · 8 yrs</span>
-          <div class="sport-detail">
-            <p class="sport-title">High school pickup, fast progression</p>
-            <p class="sport-note">The hockey skill transfer was immediate — edge work, spatial awareness, hand-eye. Picked it up faster than almost anything else I've tried.</p>
-          </div>
-        </div>
-        <div class="sport-item sport-item--accent">
-          <span class="sport-label">Snowboarding · 20 yrs</span>
-          <div class="sport-detail">
-            <p class="sport-title">Started skiing, never looked back</p>
-            <p class="sport-note">The switch made sense: all my friends were boarding, and the mechanics mapped directly onto ice skating. Targeting 10+ days a season. Adult hockey and lacrosse leagues are on the horizon.</p>
-          </div>
-        </div>
-      </div>
-
-      <p class="subsection-label">City dating</p>
-      <p class="prose">My wife and I got married in <strong>January 2020</strong>, abandoned our honeymoon when COVID shut everything down, moved in with her parents, and decided to turn the uncertainty into an experiment — find out where we actually want to be, city by city.</p>
-
-      <div class="city-timeline">
-        <div class="city-item">
-          <span class="city-name">Chicago</span>
-          <p class="city-note">Great architecture, brutal winters. Confirmed we need proximity to nature more than proximity to a skyline.</p>
-        </div>
-        <div class="city-item">
-          <span class="city-name">Denver</span>
-          <p class="city-note">First time through — mountains within reach, dry air, a city that moves at a pace we liked. Filed away for later.</p>
-        </div>
-        <div class="city-item">
-          <span class="city-name">New Orleans</span>
-          <p class="city-note">Unmatched culture and food. Also confirmed that humidity is a dealbreaker.</p>
-        </div>
-        <div class="city-item">
-          <span class="city-name">Charleston</span>
-          <p class="city-note">Beautiful, unhurried, close to the coast. The East Coast pull was real — but the mountains kept calling louder.</p>
-        </div>
-        <div class="city-item city-item--accent">
-          <span class="city-name">Denver (again)</span>
-          <p class="city-note">We came back. The Rockies, the dry climate, the access to everything outdoors — it won. For now, at least.</p>
-        </div>
-      </div>
+      <p class="prose">It started with <strong>roller hockey</strong>, which I picked up quickly enough to be invited to try out for the <strong>USA Juniors inline hockey team</strong> — but I pivoted to ice instead. That became roughly <strong>15 years of ice hockey</strong>, from house league through travel, competing against junior-level teams. I also played <strong>lacrosse for 8 years</strong>, and I've been <strong>snowboarding for 20</strong>, aiming for 10+ days a season.</p>
 
       <p class="subsection-label">Reading, travel &amp; music</p>
 
@@ -194,7 +126,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="info-card">
           <p class="info-card-label mono-label">Travel</p>
-          <p class="info-card-content">Favorite countries so far: <strong>Sweden, Denmark, Germany, Spain.</strong> Up next: Japan, hopefully later this year. I travel looking for the thing a place does that nowhere else does quite the same way.</p>
+          <p class="info-card-content">Favorite countries so far: <strong>Sweden, Denmark, Germany, Spain.</strong> Japan is still at the top of the list. I travel looking for the thing a place does that nowhere else does quite the same way.</p>
         </div>
       </div>
 
@@ -235,13 +167,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="connect-section">
     <div>
       <h2 class="connect-heading">Let's find something<br><em>worth talking about.</em></h2>
-      <p class="connect-sub">Whether you want to talk subscription architecture, debate business strategy, or just swap book recommendations — I'm genuinely easy to reach.</p>
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Send me a note</a>
+      <p class="connect-sub">Whether you want to talk billing architecture, dig into a payments edge case, or swap book recommendations, I'm easy to reach.</p>
+      <a href={`mailto:${EMAIL}`} class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Send me a note</a>
     </div>
     <div class="connect-links">
       <a href="https://www.linkedin.com/in/jwmuhlenberg/" target="_blank" rel="noopener" class="connect-link">LinkedIn ↗</a>
       <a href="https://github.com/jmuhlenberg" target="_blank" rel="noopener" class="connect-link">GitHub ↗</a>
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="connect-link">Email ↗</a>
+      <a href={`mailto:${EMAIL}`} class="connect-link">Email ↗</a>
     </div>
   </div>
 
@@ -308,28 +240,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .value-title::before { content: '—'; color: var(--accent); margin-right: 0.5rem; }
   .value-desc { font-size: 0.82rem; line-height: 1.65; color: var(--text-secondary); }
 
-  /* Sport timeline */
-  .sport-timeline { display: flex; flex-direction: column; border: 1px solid var(--border); }
-  .sport-item { display: grid; grid-template-columns: 180px 1fr; border-bottom: 1px solid var(--border); transition: background 0.2s; }
-  .sport-item:last-child { border-bottom: none; }
-  .sport-item:hover { background: var(--surface-2); }
-  .sport-item--accent { background: rgba(200,240,84,0.03); }
-  .sport-label { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 1.2rem 1.5rem; border-right: 1px solid var(--border); display: flex; align-items: flex-start; padding-top: 1.35rem; line-height: 1.5; }
-  .sport-item--accent .sport-label { color: var(--accent); }
-  .sport-detail { padding: 1.2rem 1.5rem; }
-  .sport-title { font-size: 0.86rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.3rem; }
-  .sport-note { font-size: 0.78rem; line-height: 1.6; color: var(--text-secondary); }
-
-  /* City timeline */
-  .city-timeline { display: flex; flex-direction: column; border: 1px solid var(--border); }
-  .city-item { display: grid; grid-template-columns: 160px 1fr; border-bottom: 1px solid var(--border); transition: background 0.2s; }
-  .city-item:last-child { border-bottom: none; }
-  .city-item:hover { background: var(--surface-2); }
-  .city-item--accent { background: rgba(200,240,84,0.03); }
-  .city-name { font-family: var(--font-serif); font-size: 1rem; color: var(--text-primary); padding: 1.25rem 1.5rem; border-right: 1px solid var(--border); display: flex; align-items: center; }
-  .city-item--accent .city-name { color: var(--accent); }
-  .city-note { font-size: 0.82rem; line-height: 1.6; color: var(--text-secondary); padding: 1.25rem 1.5rem; }
-
   /* Two col */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
   .info-card { background: var(--surface); padding: 1.5rem; transition: background 0.2s; }
@@ -363,4 +273,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   object-fit: cover;
   object-position: center top;
 }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .page-hero { grid-template-columns: 1fr; gap: 2rem; }
+    .section { grid-template-columns: 1fr; gap: 1.5rem; }
+    .section-label { position: static; }
+    .connect-section { grid-template-columns: 1fr; gap: 2rem; }
+    .connect-links { align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .page-hero { padding: 7rem 1.25rem 0; }
+    .hero-left { padding-bottom: 2rem; }
+    .section { padding: 3rem 1.25rem; }
+    .career-item { grid-template-columns: 1fr; }
+    .values-grid, .two-col { grid-template-columns: 1fr; }
+    .connect-section { padding: 4rem 1.25rem; }
+  }
 </style>
