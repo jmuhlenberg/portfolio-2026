@@ -12,9 +12,9 @@ const base = import.meta.env.BASE_URL;
   <div class="case-block">
     <div class="case-header">
       <div>
-        <p class="case-eyebrow">02 — Enterprise · Complex migration &amp; architecture</p>
+        <p class="case-eyebrow">05 — Enterprise · Multi-system orchestration &amp; deferred billing</p>
         <h1 class="case-title">Deferred billing across <em>five systems</em></h1>
-        <p class="case-summary">An enterprise engagement for a coaching-based wellness program, involving physical and digital subscriptions, a coach-driven calendaring system, a first-of-its-kind migration source, co-selling with Shopify, and more non-standard technical requirements than almost any deal I've worked.</p>
+        <p class="case-summary">Five systems — a commission engine, a frontend/order platform, Recharge, Shopify, and the payment processors — had to agree on one sequence of events, because the moment a customer pays and the moment their subscription activates are weeks apart and not known at purchase. I designed the orchestration that decouples the two, for a coaching-based wellness program with physical and digital subscriptions, a first-of-its-kind migration source, and a Shopify co-sell.</p>
       </div>
       <div class="case-meta">
         <div class="meta-item">
@@ -47,10 +47,10 @@ const base = import.meta.env.BASE_URL;
     <div class="case-body">
       <nav class="case-nav">
         <span class="case-nav-item active">The brief</span>
-        <span class="case-nav-item">Technical complexity</span>
+        <span class="case-nav-item">Core problem</span>
         <span class="case-nav-item">Architecture</span>
+        <span class="case-nav-item">Technical complexity</span>
         <span class="case-nav-item">Business constraints</span>
-        <span class="case-nav-item">Key challenge</span>
         <span class="case-nav-item">Learnings</span>
       </nav>
 
@@ -62,42 +62,22 @@ const base = import.meta.env.BASE_URL;
             <span class="badge">Co-sell with Shopify</span>
             <span class="badge">Multi-system</span>
           </div>
-          <p class="prose">A coaching-based wellness program operates at enterprise scale, with an IoT component, selling both <strong>physical products and digital subscriptions</strong>. Their digital subscription tiers provide different levels of platform access and discounts across their website and app, tied to a proprietary coaching program delivered through assigned coaches on a calendar-based schedule.</p>
-          <p class="prose">They were migrating from <strong>a checkout platform</strong> with payment processing handled through Stripe. While Recharge is well-acquainted with Stripe customer tokens, the checkout platform itself was relatively uncharted territory — we had to first validate whether the subscription-related data inside it was usable within Recharge's architecture at all. This was also a <strong>co-sell with Shopify</strong>, adding a layer of multi-party coordination to every technical and commercial conversation.</p>
+          <p class="prose">A coaching-based wellness program with an IoT component, selling <strong>physical products and digital subscriptions</strong> at enterprise scale. Digital tiers unlock different levels of platform access and discounts, tied to a coaching program delivered by assigned coaches on a calendar-based schedule.</p>
+          <p class="prose">They were migrating from <strong>a checkout platform</strong> with payments on Stripe. Stripe customer tokens are familiar territory; the checkout platform was not, so we first had to validate that its subscription data was usable in Recharge at all. It was also a <strong>co-sell with Shopify</strong>, which added multi-party coordination to every technical and commercial conversation.</p>
         </div>
 
         <div class="content-section">
-          <p class="content-label">Technical complexity</p>
-          <div class="complexity-grid">
-            <div class="complexity-card">
-              <p class="complexity-title">Uncharted migration source</p>
-              <p class="complexity-desc">This checkout platform had never been a Recharge migration source before. We couldn't assume data compatibility — we had to validate every subscription field against Recharge's data model before designing anything.</p>
-            </div>
-            <div class="complexity-card">
-              <p class="complexity-title">Coach-driven calendaring logic</p>
-              <p class="complexity-desc">Subscriptions don't activate on purchase. They're dynamically assigned based on coach availability, managed through a commission engine that needed to integrate with Recharge's billing system to pass scheduling metadata.</p>
-            </div>
-            <div class="complexity-card">
-              <p class="complexity-title">Deferred billing architecture</p>
-              <p class="complexity-desc">Customers pay an upfront program fee at checkout, but their lower recurring monthly billing doesn't begin until their coach's program round starts — a date that may be weeks in the future and isn't known at purchase time.</p>
-            </div>
-            <div class="complexity-card">
-              <p class="complexity-title">Multi-system orchestration</p>
-              <p class="complexity-desc">The commission engine, the frontend/order platform, Recharge (subscription billing), Shopify (commerce), and Stripe / Shopify Payments all needed to speak to each other in the right sequence.</p>
-            </div>
-            <div class="complexity-card">
-              <p class="complexity-title">Dual subscription type logic</p>
-              <p class="complexity-desc">Physical and digital subscriptions needed to co-exist with mutual exclusivity rules — customers couldn't hold both a VIP membership and a coaching subscription simultaneously.</p>
-            </div>
-            <div class="complexity-card">
-              <p class="complexity-title">Checkout display customization</p>
-              <p class="complexity-desc">The initial program fee needed to display in Shopify's checkout without surfacing the standard recurring billing details — since the monthly rebill cadence wouldn't match what the customer was seeing at purchase.</p>
-            </div>
+          <p class="content-label">The core problem — purchase and activation are decoupled</p>
+          <div class="insight-block">
+            <p class="insight-block__label">Architecture design challenge</p>
+            <p class="insight-block__text">The core tension of this engagement was that <strong>purchase moment and subscription activation moment were decoupled</strong> — sometimes by weeks. A customer pays an upfront fee at checkout, but their subscription doesn't start until their assigned coach opens their next program round. That date isn't known at purchase, isn't set by the customer, and can shift based on individual or corporate coach scheduling decisions.</p>
           </div>
+          <p class="prose">The solution was to treat the checkout event and the subscription activation event as two distinct system moments, each with their own API interaction sequence. The frontend/order platform acts as the orchestration layer — retrieving the coach's start date pre-checkout, holding it as a cart attribute, and using it post-checkout to drive the Recharge API calls that set the actual billing schedule.</p>
+          <div class="pull-quote">"The hardest part wasn't any single technical problem. It was designing a system where five platforms had to agree on the right sequence of events — every time."</div>
         </div>
 
         <div class="content-section">
-          <p class="content-label">Solution architecture</p>
+          <p class="content-label">Solution architecture — five systems, one sequence</p>
           <p class="prose">I built high-level solution designs as architecture diagrams, mapping the full system interaction across every platform involved. The core challenge was sequencing: the right API calls and webhook listeners had to fire in the right order, with coach scheduling metadata flowing through at the right moment to drive billing behavior downstream.</p>
           <div class="arch-block">
             <div class="arch-row">
@@ -139,6 +119,28 @@ const base = import.meta.env.BASE_URL;
         </div>
 
         <div class="content-section">
+          <p class="content-label">Technical complexity</p>
+          <div class="complexity-grid">
+            <div class="complexity-card">
+              <p class="complexity-title">Uncharted migration source</p>
+              <p class="complexity-desc">This checkout platform had never been a Recharge migration source before. We couldn't assume data compatibility — we had to validate every subscription field against Recharge's data model before designing anything.</p>
+            </div>
+            <div class="complexity-card">
+              <p class="complexity-title">Coach-driven calendaring logic</p>
+              <p class="complexity-desc">Subscriptions don't activate on purchase. They're dynamically assigned based on coach availability, managed through a commission engine that needed to integrate with Recharge's billing system to pass scheduling metadata.</p>
+            </div>
+            <div class="complexity-card">
+              <p class="complexity-title">Dual subscription type logic</p>
+              <p class="complexity-desc">Physical and digital subscriptions needed to co-exist with mutual exclusivity rules — customers couldn't hold both a VIP membership and a coaching subscription simultaneously.</p>
+            </div>
+            <div class="complexity-card">
+              <p class="complexity-title">Checkout display customization</p>
+              <p class="complexity-desc">The initial program fee needed to display in Shopify's checkout without surfacing the standard recurring billing details — since the monthly rebill cadence wouldn't match what the customer was seeing at purchase.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section">
           <p class="content-label">Business constraints &amp; requirements</p>
           <div class="constraints-list">
             <div class="constraint-item">
@@ -155,23 +157,9 @@ const base = import.meta.env.BASE_URL;
             </div>
             <div class="constraint-item">
               <span class="constraint-arrow">→</span>
-              <p class="constraint-text"><strong>Checkout display customization:</strong> The initial program fee needed to display in Shopify checkout without exposing the standard recurring billing cadence — since customers transition to a lower monthly rate after the program starts.</p>
-            </div>
-            <div class="constraint-item">
-              <span class="constraint-arrow">→</span>
               <p class="constraint-text"><strong>PAN migration sequencing:</strong> The Stripe → Shopify Payments migration carries a Shopify-estimated 3–5 week timeline and falls outside Recharge's scope — a named external dependency with its own risk profile.</p>
             </div>
           </div>
-        </div>
-
-        <div class="content-section">
-          <p class="content-label">Key challenge — the deferred billing problem</p>
-          <div class="insight-block">
-            <p class="insight-block__label">Architecture design challenge</p>
-            <p class="insight-block__text">The core tension of this engagement was that <strong>purchase moment and subscription activation moment were decoupled</strong> — sometimes by weeks. A customer pays an upfront fee at checkout, but their subscription doesn't start until their assigned coach opens their next program round. That date isn't known at purchase, isn't set by the customer, and can shift based on individual or corporate coach scheduling decisions.</p>
-          </div>
-          <p class="prose">The solution was to treat the checkout event and the subscription activation event as two distinct system moments, each with their own API interaction sequence. The frontend/order platform acts as the orchestration layer — retrieving the coach's start date pre-checkout, holding it as a cart attribute, and using it post-checkout to drive the Recharge API calls that set the actual billing schedule.</p>
-          <div class="pull-quote">"The hardest part wasn't any single technical problem. It was designing a system where five platforms had to agree on the right sequence of events — every time."</div>
         </div>
 
         <div class="content-section">
@@ -190,7 +178,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="case-footer">
     <a href={`${base}work/storefront-migration`} class="case-footer__back">← Storefront migration</a>
-    <a href={`${base}work/payment-migration`} class="case-footer__next">Next: Payment-token migration →</a>
+    <a href={`${base}work/digital-subscriptions-playbook`} class="case-footer__next">Next: Digital Subscriptions Playbook →</a>
   </div>
 
 </BaseLayout>

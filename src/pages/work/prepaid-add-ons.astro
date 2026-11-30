@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
         <p class="case-eyebrow">Solutioning · Prepaid architecture</p>
         <h1 class="case-title">Add-ons for <em>prepaid subscribers</em></h1>
         <p class="case-subtitle">Solving the Prepaid Upsell Gap</p>
-        <p class="case-summary">A jewelry brand with a fast-growing prepaid program had a gap: prepaid subscribers were hitting a dead end in the portal. The native Recharge cross-sell carousel doesn't display for prepaid customers at all, by design. That meant a meaningful slice of their most committed subscribers couldn't access exclusive drop products. I came into this engagement mid-cycle, built a working proof of concept before the first technical call, and walked out with a two-option solution architecture and complete implementation documentation for both paths.</p>
+        <p class="case-summary">A jewelry brand's prepaid program was growing fast, but prepaid subscribers hit a dead end in the portal: the native cross-sell carousel doesn't display for prepaid customers at all, by design. That left a meaningful slice of their most committed subscribers unable to access exclusive drop products. I scoped, designed, and built the solution end to end — the scoping doc, two fully documented implementation options, a working carousel build, and a cancellation-gating solution.</p>
       </div>
       <div class="case-meta">
         <div class="meta-item">
@@ -27,17 +27,17 @@ const base = import.meta.env.BASE_URL;
         <div class="meta-divider"></div>
         <div class="meta-item">
           <p class="meta-label">Timeline</p>
-          <p class="meta-value"><strong>Active</strong> — June 2026</p>
+          <p class="meta-value"><strong>~6 weeks</strong> (June–July 2026)</p>
         </div>
         <div class="meta-divider"></div>
         <div class="meta-item">
           <p class="meta-label">My scope</p>
-          <p class="meta-value">Discovery · POC Development · Solution Architecture · Documentation</p>
+          <p class="meta-value">Scoping · Solution design · Carousel build · Implementation guides · Cancellation gating</p>
         </div>
         <div class="meta-divider"></div>
         <div class="meta-item">
           <p class="meta-label">Status</p>
-          <p class="meta-value status-live">Recommendations delivered — implementation in scoping with merchant dev team</p>
+          <p class="meta-value status-live">Live in production</p>
         </div>
       </div>
     </div>
@@ -48,6 +48,8 @@ const base = import.meta.env.BASE_URL;
         <span class="case-nav-item">The POC</span>
         <span class="case-nav-item">The architecture</span>
         <span class="case-nav-item">The two options</span>
+        <span class="case-nav-item">Timeline</span>
+        <span class="case-nav-item">Outcomes</span>
         <span class="case-nav-item">What this represents</span>
       </nav>
 
@@ -64,6 +66,7 @@ const base = import.meta.env.BASE_URL;
         <!-- THE POC -->
         <div class="content-section">
           <p class="content-label">The POC</p>
+          {/* TODO(John): confirm the POC existed before the first technical call; otherwise reword to "built the POC in the first two weeks." */}
           <p class="prose">I came into the first technical call with something built. Using Claude Code, I put together a working custom cross-sell carousel as a Web Component — a custom extension loaded into the Recharge Affinity portal's Home Page Builder — in two days.</p>
           <p class="prose">The extension handles the full range of subscriber scenarios: prepaid subscribers with queued shipment orders, month-to-month subscribers with a recurring upcoming charge, subscribers with multiple upcoming charges, and subscribers with no upcoming charges at all. For each product, customers can add it as a one-time item tied to a specific upcoming shipment or start a new subscription — both flows handled entirely client-side, with no backend server or Admin API token required.</p>
           <p class="prose">Building it surfaced a few non-obvious platform constraints worth noting. The Recharge CDN batch product method (<code>getCDNProducts()</code>) throws a TypeError for all candidate signatures — a failure upstream of the IDs, not a recoverable error. The per-product call (<code>getCDNProduct()</code>) is reliable, and <code>Promise.all()</code> over individual calls keeps latency equivalent at carousel scale. Similarly, <code>storefront_purchase_options</code> on the CDN product is the correct gate for whether a product supports one-time, subscribe, or both — <code>requiresSellingPlan</code> is a Shopify field and doesn't reflect Recharge's own purchase-option configuration.</p>
@@ -106,12 +109,83 @@ const base = import.meta.env.BASE_URL;
             </div>
           </div>
 
-          <p class="prose">I also addressed a separate concern the team surfaced mid-call: the existing cancellation rules. The three-payment minimum applied to month-to-month subscriptions was also applying to prepaid plans, which had no business justification — a prepaid subscriber who's already paid upfront for six or twelve months should be able to cancel their renewal without a gate. I delivered a complete, ready-to-deploy cancellation gate: a custom script in Recharge's Advanced Code section that checks subscription type first, exempts prepaid subscribers entirely, and enforces the order minimum only for recurring subscribers. If a recurring subscriber doesn't qualify yet, they see a modal telling them how many orders remain. The implementation ships as two script blocks with a full testing checklist and a customization reference for the client's team to adjust thresholds and copy without touching the core logic.</p>
+          <p class="prose">I also addressed a separate concern the team surfaced mid-call: the existing cancellation rules. The three-payment minimum applied to month-to-month subscriptions was also applying to prepaid plans, which had no business justification — a prepaid subscriber who's already paid upfront for six or twelve months should be able to cancel their renewal without a gate. I delivered a complete, ready-to-deploy cancellation gate: a custom script in Recharge's Advanced Code section that checks subscription type first, exempts prepaid subscribers entirely, and enforces the order minimum only for recurring subscribers. If a recurring subscriber doesn't qualify yet, they see a modal telling them how many orders remain. The gate was delivered as ready-to-deploy scripts — two script blocks with a full testing checklist and a customization reference for the client's team to adjust thresholds and copy without touching the core logic. I also provided follow-up support while the client worked on its custom cancel rules.</p>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="content-section">
+          <p class="content-label">The timeline</p>
+          <p class="prose">Six weeks from scoping to a finalized cancellation-gating guide, with the carousel handed off well before that.</p>
+
+          <div class="problem-block">
+            <p class="problem-num">W1</p>
+            <div>
+              <p class="problem-title">Scoping and options</p>
+              <p class="prose">I wrote the scoping doc for adding add-ons to prepaid shipments. On the technical call, I committed to a technical doc and demo videos covering both options, and wrote both option docs the same day.</p>
+            </div>
+          </div>
+
+          <div class="problem-block">
+            <p class="problem-num">W2</p>
+            <div>
+              <p class="problem-title">Carousel design and implementation guide</p>
+              <p class="prose">Carousel design and the implementation guide for the recommended in-portal path.</p>
+            </div>
+          </div>
+
+          <div class="problem-block">
+            <p class="problem-num">W3</p>
+            <div>
+              <p class="problem-title">Cancellation-gating guide</p>
+              <p class="prose">The guide for exempting prepaid subscribers from the order minimum, covered above.</p>
+            </div>
+          </div>
+
+          <div class="problem-block">
+            <p class="problem-num">4.5</p>
+            <div>
+              <p class="problem-title">Solution delivered</p>
+              <p class="prose">At roughly four and a half weeks, the carousel guide and code repo were handed off as a reusable asset for the team.</p>
+            </div>
+          </div>
+
+          <div class="problem-block">
+            <p class="problem-num">6</p>
+            <div>
+              <p class="problem-title">Cancellation-gating guide finalized</p>
+              <p class="prose">The cancellation-gating guide was finalized at roughly six weeks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- OUTCOMES -->
+        <div class="content-section">
+          <p class="content-label">Outcomes</p>
+          <p class="prose">The figures below are results of the client's prepaid subscription club program that this work supported.</p>
+          <div class="outcomes-grid">
+            <div class="outcome-item">
+              <p class="outcome-value">Live</p>
+              <p class="outcome-label">Carousel in production</p>
+            </div>
+            <div class="outcome-item">
+              <p class="outcome-value">+15%</p>
+              <p class="outcome-label">Subscription club conversion</p>
+            </div>
+            <div class="outcome-item">
+              <p class="outcome-value">+66%</p>
+              <p class="outcome-label">Subscription club revenue</p>
+            </div>
+            <div class="outcome-item">
+              <p class="outcome-value">~6 wks</p>
+              <p class="outcome-label">Scoping to delivery</p>
+            </div>
+          </div>
         </div>
 
         <!-- WHAT THIS REPRESENTS -->
         <div class="content-section">
           <p class="content-label">What this represents</p>
+          {/* TODO(John): confirm the POC existed before the first technical call; otherwise reword the "working POC before the first call" claim below. */}
           <p class="prose">Technical solutioning in growth accounts is different from pre-sales work. The merchant has already committed. The stakes are about retention, expansion, and whether Recharge can actually do what it promised. Coming in with a working POC before the first call — even one that surfaces the tradeoff clearly — changes the tone of the conversation. It moves from "here's what might be possible" to "here's what I've already built, here's where it breaks, and here's how we fix it."</p>
           <p class="prose">This engagement also required holding two different kinds of complexity at once: the platform constraint (prepaid architecture, SDK vs. Admin API, charge object model) and the merchant reality (in-house fulfillment, subscriber confusion, senior stakeholders in the room). The solution I recommended isn't the most technically elegant path. It's the one with the shortest implementation timeline, the lowest infrastructure cost, and the clearest operational playbook for the team running it.</p>
         </div>
@@ -121,8 +195,8 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="case-footer">
-    <span></span>
-    <a href={`${base}work/digital-subscriptions-playbook`} class="case-footer__next">Next: Digital Subscriptions Playbook →</a>
+    <a href={`${base}work/hardware-rental`} class="case-footer__back">← Rental billing for hardware</a>
+    <a href={`${base}work/payment-migration`} class="case-footer__next">Next: Payment-token migration →</a>
   </div>
 
 </BaseLayout>
@@ -279,6 +353,26 @@ const base = import.meta.env.BASE_URL;
   .case-footer__back:hover,
   .case-footer__next:hover { color: var(--accent); }
 
+  /* Outcomes */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .outcome-item { background: var(--bg); padding: 1.5rem; }
+  .outcome-value {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .outcome-label { font-size: 0.78rem; font-weight: 300; color: var(--text-muted); line-height: 1.5; }
+
   /* Responsive */
   @media (max-width: 900px) {
     .case-header { grid-template-columns: 1fr; }
@@ -288,6 +382,10 @@ const base = import.meta.env.BASE_URL;
     .case-body { grid-template-columns: 1fr; gap: 2rem; }
     .case-nav { position: static; flex-direction: row; flex-wrap: wrap; }
     .problem-block { grid-template-columns: 2rem 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .outcomes-grid { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 600px) {

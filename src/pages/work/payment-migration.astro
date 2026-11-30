@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
   <div class="case-block">
     <div class="case-header">
       <div>
-        <p class="case-eyebrow">03 — Enterprise · Multi-storefront unification · Co-sell with Shopify</p>
+        <p class="case-eyebrow">03 — Enterprise · Payment-token migration · Co-sell with Shopify</p>
         <h1 class="case-title">Migrating payment tokens <em>off a legacy gateway</em></h1>
         <p class="case-summary">An enterprise deal for a two-brand supplement company — each brand running a separate storefront with its own technical team — and all of it needing to migrate from a legacy Cybersource payment gateway that Shopify couldn't directly import.</p>
       </div>
@@ -47,10 +47,9 @@ const base = import.meta.env.BASE_URL;
     <div class="case-body">
       <nav class="case-nav">
         <span class="case-nav-item active">The brief</span>
+        <span class="case-nav-item">Token migration</span>
         <span class="case-nav-item">The brands</span>
-        <span class="case-nav-item">Payment challenge</span>
         <span class="case-nav-item">My approach</span>
-        <span class="case-nav-item">Feature strategy</span>
         <span class="case-nav-item">Key insight</span>
         <span class="case-nav-item">Learnings</span>
       </nav>
@@ -66,27 +65,11 @@ const base = import.meta.env.BASE_URL;
           </div>
           <p class="prose">A two-brand supplement company operates two distinct subscription businesses under one roof — <strong>Brand A</strong> and <strong>Brand B</strong>. Both brands had separate storefronts, separate technical implementation partners, and separate internal stakeholders, but shared the same core migration challenge: getting off a legacy <strong>Cybersource payment gateway</strong> that Shopify simply couldn't import from directly.</p>
           <p class="prose">This was a co-sell with <strong>Shopify Professional Services</strong>, meaning I was coordinating across two merchant brands and two company workstreams simultaneously. The deal involved a tight target go-live and a cast of stakeholders including internal merchant leads, two development agencies (a frontend agency and a backend/integrations agency), and both Shopify and Recharge solution teams.</p>
-          <p class="prose">My role spanned the full pre-sales cycle: technical discovery, subscription strategy, feature recommendations, migration sequencing, and cross-team coordination. I was the primary Recharge voice across every merchant-facing conversation.</p>
+          <p class="prose">My role spanned the full pre-sales cycle: technical discovery, migration planning, sequencing, and cross-team coordination. The centerpiece was the payment-token migration — working out how to move stored cards off a gateway that couldn't be exported directly, and what to plan around when it did. I was the primary Recharge voice across every merchant-facing conversation.</p>
         </div>
 
         <div class="content-section">
-          <p class="content-label">The two brands</p>
-          <div class="storefront-grid">
-            <div class="storefront-card">
-              <p class="storefront-eyebrow">Brand 01</p>
-              <p class="storefront-title">Brand A</p>
-              <p class="storefront-desc">Supplement subscriptions. Running a custom subscription widget with middleware for sales tax. Implementation partners: a frontend/Liquid agency and a backend/integrations agency. Primary focus: migrating to Recharge's out-of-the-box widget, Unity Portal, Concierge SMS, and bundle strategy.</p>
-            </div>
-            <div class="storefront-card">
-              <p class="storefront-eyebrow">Brand 02</p>
-              <p class="storefront-title">Brand B</p>
-              <p class="storefront-desc">Supplement subscriptions on the same Cybersource → Braintree migration path as Brand A, but with tighter timelines and higher sensitivity — highlighted as the more urgent of the two brands for payment gateway resolution.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-section">
-          <p class="content-label">The payment gateway challenge</p>
+          <p class="content-label">The payment-token migration</p>
           <p class="prose">The defining technical constraint of this deal was the <strong>Cybersource payment gateway</strong>. Shopify cannot directly import from Cybersource — it can't perform a PAN migration from it, and Cybersource itself cannot supply an export that meets PCI compliance standards for Shopify's requirements. A direct path to Shopify Payments didn't exist.</p>
           <div class="payment-phases">
             <div class="phase-card">
@@ -101,6 +84,22 @@ const base = import.meta.env.BASE_URL;
             </div>
           </div>
           <p class="prose">This framing — Phase 1 as the clear recommendation, Phase 2 as an optional future step — was deliberately structured to <strong>build merchant confidence</strong> and reduce decision paralysis.</p>
+        </div>
+
+        <div class="content-section">
+          <p class="content-label">The two brands</p>
+          <div class="storefront-grid">
+            <div class="storefront-card">
+              <p class="storefront-eyebrow">Brand 01</p>
+              <p class="storefront-title">Brand A</p>
+              <p class="storefront-desc">Supplement subscriptions. Running a custom subscription widget with middleware for sales tax. Implementation partners: a frontend/Liquid agency and a backend/integrations agency. Primary focus: replacing the custom widget with Recharge's out-of-the-box widget.</p>
+            </div>
+            <div class="storefront-card">
+              <p class="storefront-eyebrow">Brand 02</p>
+              <p class="storefront-title">Brand B</p>
+              <p class="storefront-desc">Supplement subscriptions on the same Cybersource → Braintree migration path as Brand A, but with tighter timelines and higher sensitivity — highlighted as the more urgent of the two brands for payment gateway resolution.</p>
+            </div>
+          </div>
         </div>
 
         <div class="content-section">
@@ -123,7 +122,7 @@ const base = import.meta.env.BASE_URL;
             <div class="step-item">
               <span class="step-num">03</span>
               <div class="step-content">
-                <p class="step-title">Widget and portal migration strategy</p>
+                <p class="step-title">Widget migration strategy</p>
                 <p class="step-detail">Brand A was running a custom subscription widget with middleware for sales tax. I advised a <strong>low-risk testing approach</strong> — starting on a duplicated template or a low-selling product — and helped the team determine whether the existing widget was a removable block or embedded code requiring a full strip-out.</p>
               </div>
             </div>
@@ -145,32 +144,6 @@ const base = import.meta.env.BASE_URL;
         </div>
 
         <div class="content-section">
-          <p class="content-label">Feature strategy recommendations</p>
-          <div class="feature-list">
-            <div class="feature-item">
-              <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Unity Portal:</strong> Recommended as the customer-facing subscription management hub — unifying the previously fragmented Shopify and Recharge login experience.</p>
-            </div>
-            <div class="feature-item">
-              <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Concierge SMS:</strong> Laid out the capability matrix and helped the team think through the phasing decision — implement now vs. defer to the site 2.0 launch — with cost, complexity, and expected retention lift as the decision variables.</p>
-            </div>
-            <div class="feature-item">
-              <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Advanced dunning:</strong> Recommended to improve recovery of failed payments at enterprise subscription volume.</p>
-            </div>
-            <div class="feature-item">
-              <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Winback flows via Retain:</strong> Segmented win-back offers based on cancellation reason and customer LTV, using Recharge's Winbox tool for targeted re-engagement.</p>
-            </div>
-            <div class="feature-item">
-              <span class="feature-arrow">→</span>
-              <p class="feature-text"><strong>Dynamic bundles and variant-level discounts:</strong> Both brands expressed interest in increasing AOV. I walked through Recharge's customizable and preset bundle widgets and addressed inventory management and sales reporting questions.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-section">
           <p class="content-label">Key insight — pre-aligning with Shopify before the merchant call</p>
           <div class="insight-block">
             <p class="insight-block__label">Co-sell coordination lesson</p>
@@ -186,7 +159,6 @@ const base = import.meta.env.BASE_URL;
             <div class="learning-item"><strong>Get the sample data earlier.</strong> The ERP data pull happened later than ideal. For any deal with a hard go-live date, I'd now treat sample data as a discovery prerequisite — something to request on the first call, not the fourth.</div>
             <div class="learning-item"><strong>Establish a single shared project document across all parties from day one.</strong> With two brands, two agencies, and two vendor solution teams, communication was at times fragmented. A shared source of truth would have reduced repeated context-setting.</div>
             <div class="learning-item"><strong>Surface the card-loss risk more prominently upfront.</strong> We discussed the estimate for this migration, but I'd want it foregrounded earlier — as a known variable the merchant needs to factor into launch planning and customer communication strategy.</div>
-            <div class="learning-item"><strong>The Concierge SMS phasing decision deserved more structure.</strong> I'd have brought a clearer decision framework — cost, complexity, timeline impact, expected retention lift — to help the merchant make the call with confidence rather than leaving it as an ongoing discussion.</div>
           </div>
         </div>
 
@@ -195,8 +167,8 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="case-footer">
-    <a href={`${base}work/deferred-billing`} class="case-footer__back">← Deferred billing</a>
-    <a href={`${base}work`} class="case-footer__next">All case studies →</a>
+    <a href={`${base}work/prepaid-add-ons`} class="case-footer__back">← Add-ons for prepaid subscribers</a>
+    <a href={`${base}work/storefront-migration`} class="case-footer__next">Next: Storefront migration →</a>
   </div>
 
 </BaseLayout>
@@ -261,12 +233,6 @@ const base = import.meta.env.BASE_URL;
   .step-detail { font-size: 0.8rem; line-height: 1.6; color: var(--text-secondary); }
   .step-detail strong { color: var(--text-primary); font-weight: 500; }
 
-  .feature-list { display: flex; flex-direction: column; border: 1px solid var(--border); }
-  .feature-item { display: grid; grid-template-columns: 44px 1fr; border-bottom: 1px solid var(--border); }
-  .feature-item:last-child { border-bottom: none; }
-  .feature-arrow { border-right: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); }
-  .feature-text { padding: 1rem 1.25rem; font-size: 0.8rem; line-height: 1.6; color: var(--text-secondary); }
-  .feature-text strong { color: var(--text-primary); font-weight: 500; }
 
   .insight-block { border: 1px solid var(--border); padding: 1.5rem; background: var(--surface); }
   .insight-block__label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
