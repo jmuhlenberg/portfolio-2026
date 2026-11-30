@@ -66,8 +66,7 @@ const base = import.meta.env.BASE_URL;
         <!-- THE POC -->
         <div class="content-section">
           <p class="content-label">The POC</p>
-          {/* TODO(John): confirm the POC existed before the first technical call; otherwise reword to "built the POC in the first two weeks." */}
-          <p class="prose">I came into the first technical call with something built. Using Claude Code, I put together a working custom cross-sell carousel as a Web Component — a custom extension loaded into the Recharge Affinity portal's Home Page Builder — in two days.</p>
+          <p class="prose">Built and demoed a working POC within the first two weeks. Using Claude Code, I put together a custom cross-sell carousel as a Web Component — a custom extension loaded into the Recharge Affinity portal's Home Page Builder.</p>
           <p class="prose">The extension handles the full range of subscriber scenarios: prepaid subscribers with queued shipment orders, month-to-month subscribers with a recurring upcoming charge, subscribers with multiple upcoming charges, and subscribers with no upcoming charges at all. For each product, customers can add it as a one-time item tied to a specific upcoming shipment or start a new subscription — both flows handled entirely client-side, with no backend server or Admin API token required.</p>
           <p class="prose">Building it surfaced a few non-obvious platform constraints worth noting. The Recharge CDN batch product method (<code>getCDNProducts()</code>) throws a TypeError for all candidate signatures — a failure upstream of the IDs, not a recoverable error. The per-product call (<code>getCDNProduct()</code>) is reliable, and <code>Promise.all()</code> over individual calls keeps latency equivalent at carousel scale. Similarly, <code>storefront_purchase_options</code> on the CDN product is the correct gate for whether a product supports one-time, subscribe, or both — <code>requiresSellingPlan</code> is a Shopify field and doesn't reflect Recharge's own purchase-option configuration.</p>
           <p class="prose">Showing the merchant what the experience actually looked like — including the tradeoff — was more useful than describing it abstractly. It gave us a shared reference point for the rest of the conversation.</p>
@@ -142,7 +141,7 @@ const base = import.meta.env.BASE_URL;
           </div>
 
           <div class="problem-block">
-            <p class="problem-num">4.5</p>
+            <p class="problem-num">W5</p>
             <div>
               <p class="problem-title">Solution delivered</p>
               <p class="prose">At roughly four and a half weeks, the carousel guide and code repo were handed off as a reusable asset for the team.</p>
@@ -150,7 +149,7 @@ const base = import.meta.env.BASE_URL;
           </div>
 
           <div class="problem-block">
-            <p class="problem-num">6</p>
+            <p class="problem-num">W6</p>
             <div>
               <p class="problem-title">Cancellation-gating guide finalized</p>
               <p class="prose">The cancellation-gating guide was finalized at roughly six weeks.</p>
@@ -185,8 +184,7 @@ const base = import.meta.env.BASE_URL;
         <!-- WHAT THIS REPRESENTS -->
         <div class="content-section">
           <p class="content-label">What this represents</p>
-          {/* TODO(John): confirm the POC existed before the first technical call; otherwise reword the "working POC before the first call" claim below. */}
-          <p class="prose">Technical solutioning in growth accounts is different from pre-sales work. The merchant has already committed. The stakes are about retention, expansion, and whether Recharge can actually do what it promised. Coming in with a working POC before the first call — even one that surfaces the tradeoff clearly — changes the tone of the conversation. It moves from "here's what might be possible" to "here's what I've already built, here's where it breaks, and here's how we fix it."</p>
+          <p class="prose">Technical solutioning in growth accounts is different from pre-sales work. The merchant has already committed. The stakes are about retention, expansion, and whether Recharge can actually do what it promised. Putting a working POC in front of the client within the first two weeks — even one that surfaces the tradeoff clearly — changes the tone of the conversation. It moves from "here's what might be possible" to "here's what I've already built, here's where it breaks, and here's how we fix it."</p>
           <p class="prose">This engagement also required holding two different kinds of complexity at once: the platform constraint (prepaid architecture, SDK vs. Admin API, charge object model) and the merchant reality (in-house fulfillment, subscriber confusion, senior stakeholders in the room). The solution I recommended isn't the most technically elegant path. It's the one with the shortest implementation timeline, the lowest infrastructure cost, and the clearest operational playbook for the team running it.</p>
         </div>
 
