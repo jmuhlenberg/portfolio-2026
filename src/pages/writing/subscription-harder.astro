@@ -4,7 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Why subscription commerce is harder than it looks from the outside — JWM" activePage="writing">
+<BaseLayout
+  title="Why subscription commerce is harder than it looks from the outside — JWM"
+  description="What a subscribe-and-save button hides: dunning, payment tokens, gateway migrations, and why moving between subscription platforms is expensive and risky."
+  activePage="writing"
+>
 
   <article class="post">
 
@@ -199,4 +203,15 @@ const base = import.meta.env.BASE_URL;
   }
   .post-footer__back:hover,
   .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
 </style>

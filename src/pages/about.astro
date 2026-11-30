@@ -273,4 +273,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   object-fit: cover;
   object-position: center top;
 }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .page-hero { grid-template-columns: 1fr; gap: 2rem; }
+    .section { grid-template-columns: 1fr; gap: 1.5rem; }
+    .section-label { position: static; }
+    .connect-section { grid-template-columns: 1fr; gap: 2rem; }
+    .connect-links { align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .page-hero { padding: 7rem 1.25rem 0; }
+    .hero-left { padding-bottom: 2rem; }
+    .section { padding: 3rem 1.25rem; }
+    .career-item { grid-template-columns: 1fr; }
+    .values-grid, .two-col { grid-template-columns: 1fr; }
+    .connect-section { padding: 4rem 1.25rem; }
+  }
 </style>

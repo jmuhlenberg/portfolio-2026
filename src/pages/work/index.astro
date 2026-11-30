@@ -62,7 +62,11 @@ const cases = [
 
 ---
 
-<BaseLayout title="Work — JWM" activePage="work">
+<BaseLayout
+  title="Work — JWM"
+  description="Case studies in billing and payments architecture: rental billing, deferred billing, payment-token migrations, and prepaid add-ons, from a Sales Engineer at Recharge."
+  activePage="work"
+>
 
   <header class="page-header grid-overlay">
     <p class="eyebrow">Case studies</p>
@@ -193,5 +197,11 @@ const cases = [
   @media (max-width: 700px) {
     .index-card { grid-template-columns: 1fr; gap: 0.75rem; }
     .index-arrow { display: none; }
+  }
+
+  /* Mobile (375px) */
+  @media (max-width: 700px) {
+    .page-header { padding: 7rem 1.25rem 2.5rem; }
+    .index-card { padding: 1.75rem 1.25rem; }
   }
 </style>

@@ -74,4 +74,12 @@ const links = [
     transition: opacity 0.2s;
   }
   .nav__cta:hover { opacity: 0.85; }
+
+  /* Mobile (375px) */
+  @media (max-width: 700px) {
+    .nav { padding: 1rem 1.25rem; }
+    .nav__links { gap: 1rem; }
+    .nav__link { font-size: 0.66rem; letter-spacing: 0.06em; }
+    .nav__cta { display: none; }
+  }
 </style>

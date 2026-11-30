@@ -319,4 +319,21 @@ function postHref(post) {
   .subscribe-heading em { font-style: italic; color: var(--accent); }
   .subscribe-sub { font-size: 0.9rem; line-height: 1.75; color: var(--text-secondary); margin-top: 1rem; max-width: 440px; }
   .subscribe-action { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .featured-post { grid-template-columns: 1fr; gap: 2rem; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .topics-footer { grid-template-columns: 1fr; gap: 1rem; }
+    .subscribe-section { grid-template-columns: 1fr; gap: 1.5rem; }
+    .subscribe-action { align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .page-header { padding: 7rem 1.25rem 3rem; }
+    .filter-bar { padding: 1rem 1.25rem; }
+    .featured-post { padding: 2.5rem 1.25rem; }
+    .post-card { padding: 2rem 1.25rem; }
+    .topics-footer { padding: 2rem 1.25rem; }
+    .subscribe-section { padding: 3rem 1.25rem; }
+  }
 </style>

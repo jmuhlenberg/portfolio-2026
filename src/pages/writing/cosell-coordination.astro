@@ -4,7 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Co-selling is a coordination problem, not a relationship problem — JWM" activePage="writing">
+<BaseLayout
+  title="Co-selling is a coordination problem, not a relationship problem — JWM"
+  description="Co-sell deals stall when two vendors give a client different answers. A pre-call alignment habit for billing and payments architecture decisions."
+  activePage="writing"
+>
 
   <article class="post">
 
@@ -198,4 +202,15 @@ const base = import.meta.env.BASE_URL;
   }
   .post-footer__back:hover,
   .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
 </style>
