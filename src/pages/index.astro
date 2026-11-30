@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const base = import.meta.env.BASE_URL;
+
 const marqueeItems = [
   'Subscription Infrastructure', 'Technical Discovery', 'Merchant Growth',
   'Business Strategy', 'SaaS Retention', 'Revenue Architecture',
@@ -24,8 +26,8 @@ const allItems = [...marqueeItems, ...marqueeItems];
       actually move revenue.
     </p>
     <div class="hero__actions animate-fade-up animate-fade-up--delay-4">
-      <a href="/work" class="btn-primary">See my work</a>
-      <a href="/writing" class="btn-secondary">Read my thinking <span class="arrow">→</span></a>
+      <a href={`${base}work`} class="btn-primary">See my work</a>
+      <a href={`${base}writing`} class="btn-secondary">Read my thinking <span class="arrow">→</span></a>
     </div>
     <div class="hero__role-tag">
       <span class="mono-label">Currently at</span>
@@ -49,19 +51,19 @@ const allItems = [...marqueeItems, ...marqueeItems];
 
   <section class="preview">
     <div class="preview-grid">
-      <a href="/thinking" class="preview-card">
+      <a href={`${base}thinking`} class="preview-card">
         <p class="preview-card__num">01 — Frameworks</p>
         <h2 class="preview-card__title">How I Think</h2>
         <p class="preview-card__desc">The mental models I use for discovery, technical evaluation, and translating complexity into commercial clarity.</p>
         <span class="preview-card__cta">Explore frameworks →</span>
       </a>
-      <a href="/work" class="preview-card">
+      <a href={`${base}work`} class="preview-card">
         <p class="preview-card__num">02 — Case Studies</p>
         <h2 class="preview-card__title">Work</h2>
         <p class="preview-card__desc">Projects and wins — each written as a real case study. Problem, approach, outcome, and what I'd do differently.</p>
         <span class="preview-card__cta">See the work →</span>
       </a>
-      <a href="/writing" class="preview-card">
+      <a href={`${base}writing`} class="preview-card">
         <p class="preview-card__num">03 — Writing</p>
         <h2 class="preview-card__title">Writing</h2>
         <p class="preview-card__desc">Business strategy through the lens of an SE. Subscription economics, merchant behaviour, and ideas I can't stop thinking about.</p>
