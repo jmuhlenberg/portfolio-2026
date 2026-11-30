@@ -27,7 +27,7 @@ const links = [
       </li>
     ))}
   </ul>
-  <a href={`mailto:${EMAIL}`} class="nav__cta">Say hello</a>
+  <a href={`mailto:${EMAIL}`} class="nav__cta"><span class="nav__cta-full">Say hello</span><span class="nav__cta-short">Email</span></a>
 </nav>
 
 <style>
@@ -76,10 +76,15 @@ const links = [
   .nav__cta:hover { opacity: 0.85; }
 
   /* Mobile (375px) */
+  .nav__cta-short { display: none; }
+
   @media (max-width: 700px) {
-    .nav { padding: 1rem 1.25rem; }
-    .nav__links { gap: 1rem; }
-    .nav__link { font-size: 0.66rem; letter-spacing: 0.06em; }
-    .nav__cta { display: none; }
+    .nav { padding: 1rem 1rem; gap: 0.75rem; }
+    .nav__logo { font-size: 1.25rem; }
+    .nav__links { gap: 0.65rem; }
+    .nav__link { font-size: 0.6rem; letter-spacing: 0.03em; white-space: nowrap; }
+    .nav__cta { padding: 0.4rem 0.6rem; font-size: 0.6rem; letter-spacing: 0.03em; white-space: nowrap; }
+    .nav__cta-full { display: none; }
+    .nav__cta-short { display: inline; }
   }
 </style>
