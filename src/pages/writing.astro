@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL;
@@ -212,7 +213,7 @@ function postHref(post) {
       <p class="subscribe-sub">No cadence, no newsletter fluff. Just a heads-up when something new goes up that's worth reading.</p>
     </div>
     <div class="subscribe-action">
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="btn-primary">Get notified</a>
+      <a href={`mailto:${EMAIL}`} class="btn-primary">Get notified</a>
       <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
     </div>
   </div>

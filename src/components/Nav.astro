@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../consts';
 interface Props {
   activePage?: 'home' | 'thinking' | 'work' | 'writing' | 'about';
 }
@@ -26,7 +27,7 @@ const links = [
       </li>
     ))}
   </ul>
-  <a href="mailto:jmuhlenberg16@yahoo.com" class="nav__cta">Say hello</a>
+  <a href={`mailto:${EMAIL}`} class="nav__cta">Say hello</a>
 </nav>
 
 <style>

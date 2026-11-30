@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -236,12 +237,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div>
       <h2 class="connect-heading">Let's find something<br><em>worth talking about.</em></h2>
       <p class="connect-sub">Whether you want to talk subscription architecture, debate business strategy, or just swap book recommendations — I'm genuinely easy to reach.</p>
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Send me a note</a>
+      <a href={`mailto:${EMAIL}`} class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Send me a note</a>
     </div>
     <div class="connect-links">
       <a href="https://www.linkedin.com/in/jwmuhlenberg/" target="_blank" rel="noopener" class="connect-link">LinkedIn ↗</a>
       <a href="https://github.com/jmuhlenberg" target="_blank" rel="noopener" class="connect-link">GitHub ↗</a>
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="connect-link">Email ↗</a>
+      <a href={`mailto:${EMAIL}`} class="connect-link">Email ↗</a>
     </div>
   </div>
 

@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
@@ -9,7 +10,7 @@ const base = import.meta.env.BASE_URL;
     <h1 class="title">This one's still in the draft.</h1>
     <p class="desc">I'm working on it. Check back soon — or get notified when it goes up.</p>
     <div class="actions">
-      <a href="mailto:jmuhlenberg16@yahoo.com" class="btn-primary">Get notified</a>
+      <a href={`mailto:${EMAIL}`} class="btn-primary">Get notified</a>
       <a href={`${base}writing`} class="btn-secondary">← Back to writing</a>
     </div>
   </div>
