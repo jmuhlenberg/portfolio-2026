@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="How I Think — John Muhlenberg"
-  description="Six working rules for technical sales: know when to walk away, write options down with irreversibility flagged, use existing functionality first, set decision gates before signing, draw the blueprint-vs-build line, and review options live."
+  description="Seven working rules for technical sales: separate the ask from the problem, know when to walk away, write options down with irreversibility flagged, use existing functionality first, set decision gates before signing, draw the blueprint-vs-build line, and review options live."
   activePage="thinking"
 >
 
@@ -16,10 +16,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <div class="frameworks">
 
-    <!-- 01 WALK AWAY -->
+    <!-- 01 DISCOVERY -->
     <div class="fw-block">
       <div class="fw-meta">
         <p class="fw-num">01</p>
+        <h2 class="fw-name">Separate the <em>ask</em> from the problem</h2>
+        <span class="fw-tag">Discovery</span>
+        <p class="fw-summary">Requirements usually arrive as feature requests. I'm listening for the problem underneath, and for who will have to build and run whatever we decide.</p>
+      </div>
+      <div class="fw-body">
+        <div class="step-flow">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <p class="step-title">Capture the stated ask</p>
+              <p class="step-detail">Without jumping to a solution.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <p class="step-title">Ask what's automated today and what's managed by hand</p>
+              <p class="step-detail">That one question surfaces most of the real scope.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <p class="step-title">Ask early who will build and operate the solution</p>
+              <p class="step-detail">In-house developers, an agency, or nobody. It changes what's realistic.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">04</span>
+            <div class="step-content">
+              <p class="step-title">Agree on what "working" means technically</p>
+              <p class="step-detail">Before designing anything.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 WALK AWAY -->
+    <div class="fw-block">
+      <div class="fw-meta">
+        <p class="fw-num">02</p>
         <h2 class="fw-name">Know when to <em>walk away</em></h2>
         <span class="fw-tag">Qualification</span>
         <p class="fw-summary">A bad fit admitted in discovery beats a failed implementation.</p>
@@ -52,10 +94,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <!-- 02 OPTIONS IN WRITING -->
+    <!-- 03 OPTIONS IN WRITING -->
     <div class="fw-block">
       <div class="fw-meta">
-        <p class="fw-num">02</p>
+        <p class="fw-num">03</p>
         <h2 class="fw-name">Options <em>in writing,</em> irreversibility flagged</h2>
         <span class="fw-tag">Solution design</span>
         <p class="fw-summary">For any non-trivial requirement, I write up the options and mark the choices that are hard to undo.</p>
@@ -82,10 +124,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <!-- 03 EXISTING FUNCTIONALITY -->
+    <!-- 04 EXISTING FUNCTIONALITY -->
     <div class="fw-block">
       <div class="fw-meta">
-        <p class="fw-num">03</p>
+        <p class="fw-num">04</p>
         <h2 class="fw-name">Existing functionality <em>before</em> custom builds</h2>
         <span class="fw-tag">Architecture</span>
         <p class="fw-summary">Fewer moving parts wins.</p>
@@ -111,10 +153,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <!-- 04 DECISION GATES -->
+    <!-- 05 DECISION GATES -->
     <div class="fw-block">
       <div class="fw-meta">
-        <p class="fw-num">04</p>
+        <p class="fw-num">05</p>
         <h2 class="fw-name">Decision gates <em>before signing</em></h2>
         <span class="fw-tag">Deal strategy</span>
         <p class="fw-summary">If a choice decides whether custom services are needed, the client makes it before the contract, not after.</p>
@@ -137,10 +179,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <!-- 05 BLUEPRINT VS BUILD -->
+    <!-- 06 BLUEPRINT VS BUILD -->
     <div class="fw-block">
       <div class="fw-meta">
-        <p class="fw-num">05</p>
+        <p class="fw-num">06</p>
         <h2 class="fw-name">Blueprint <em>vs.</em> build</h2>
         <span class="fw-tag">Scope</span>
         <p class="fw-summary">An explicit scope line: what I deliver, what the client builds, and what Implementation owns.</p>
@@ -164,13 +206,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p class="poc-stage-detail">The implementation team takes over once the deal is handed off.</p>
           </div>
         </div>
+        <p class="prose">Tools I use to build the proof: Postman for API validation, webhook and JSON tracing for integration debugging, and Claude Code and Codex for POC builds.</p>
       </div>
     </div>
 
-    <!-- 06 LIVE REVIEW -->
+    <!-- 07 LIVE REVIEW -->
     <div class="fw-block">
       <div class="fw-meta">
-        <p class="fw-num">06</p>
+        <p class="fw-num">07</p>
         <h2 class="fw-name">Review options <em>live,</em> not by email</h2>
         <span class="fw-tag">Handoff · learned the hard way</span>
         <p class="fw-summary">A document that was sent isn't a document that was understood.</p>
