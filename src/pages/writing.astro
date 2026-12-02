@@ -6,11 +6,25 @@ const base = import.meta.env.BASE_URL;
 
 const posts = [
   {
+    slug: 'billing-state-vs-access-state',
+    title: 'Billing state is not access state',
+    topic: 'Billing & payments architecture',
+    length: '7 min read',
+    featured: true,
+    desc: 'Why syncing subscription billing to access breaks at failed payments, recoveries, upgrades and deferred starts, and the questions to ask before designing it.',
+    outline: [
+      'The sync job everyone builds, and why billing has more than two states',
+      'Where it breaks: failed payments, recovery, pauses, mid-cycle upgrades, deferred starts',
+      'Why grace periods are a business decision, not a technical one',
+      'The discovery questions worth asking before you design it',
+    ],
+  },
+  {
     slug: 'subscription-harder',
     title: 'Why subscription commerce is harder than it looks from the outside',
     topic: 'Billing & payments architecture',
     length: '8 min read',
-    featured: true,
+    featured: false,
     desc: 'Everyone has noticed that subscription brands make it easy to sign up and hard to cancel. But the technical and operational complexity underneath a well-run subscription program is genuinely underappreciated.',
     outline: [
       'What "just add a subscribe and save button" actually involves',
