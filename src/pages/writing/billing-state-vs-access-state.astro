@@ -1,0 +1,241 @@
+---
+import { EMAIL } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Billing state is not access state — JWM"
+  description="Why syncing subscription billing to access breaks at failed payments, recoveries, upgrades and deferred starts, and the questions to ask before designing it."
+  activePage="writing"
+>
+
+  <article class="post">
+
+    <header class="post-header">
+      <div class="post-header__meta">
+        <span class="post-topic">Billing &amp; payments architecture</span>
+        <span class="post-dot"></span>
+        <span class="post-length">7 min read</span>
+      </div>
+      <h1 class="post-title">Billing state is not access state</h1>
+      <p class="post-subtitle">When a subscription controls access to an app, a service, or a membership, most teams wire the two together with a sync job. It works on the happy path. It breaks at every edge billing actually has.</p>
+    </header>
+
+    <div class="post-body">
+
+      <div class="post-content">
+
+        <section class="post-section">
+          <h2>The sync job everyone builds</h2>
+          <p>The pattern shows up in almost every deal where a subscription unlocks something: a membership, an app, a coaching program, a service tied to a piece of hardware. The billing platform owns the subscription. A separate system owns access. Somewhere between them sits a job that translates one into the other: subscription created, grant access; subscription cancelled, revoke it.</p>
+          <p>One of the harder objections I hear in discovery is a merchant who has already built that job and doesn’t see a reason to replace it. It’s a fair objection. The job usually works, for the two states it was designed for.</p>
+          <p>The problem is that billing has more than two states.</p>
+        </section>
+
+        <section class="post-section">
+          <h2>Where the sync job breaks</h2>
+          <p><strong>Failed payments.</strong> A card declines. The subscription is still technically active while retries run over the next several days or weeks. Is the customer entitled to access during that window? A job that reads subscription status says yes. A job that reacts to the failed charge says no. Neither is wrong, but both are decisions, and usually nobody made them on purpose.</p>
+          <p><strong>Recovery.</strong> The retry succeeds on day nine. If access was revoked on day one, something has to restore it. Many sync jobs listen for creation and cancellation, and nothing in between.</p>
+          <p><strong>Pauses and skips.</strong> Some billing platforms model a pause as a pushed-out next charge date, not a distinct state. Access logic keyed on status can’t tell a paused customer from an active one.</p>
+          <p><strong>Mid-cycle upgrades.</strong> A prorated upgrade is often handled by charging the difference as a one-time item. For some window, the customer holds both the old entitlement and the new one. Which wins, and when does the old one end?</p>
+          <p><strong>Deferred starts.</strong> Purchase and activation aren’t always the same moment. A program might start when the next cohort opens. Billing for a device might anchor to its delivery date. The access clock and the billing clock start at different times, and the sync job has to know which one it’s following.</p>
+        </section>
+
+        <div class="pull-quote">
+          "A sync job encodes a policy. If nobody writes the policy down, the job’s schedule becomes the policy."
+        </div>
+
+        <section class="post-section">
+          <h2>Grace periods are a business decision</h2>
+          <p>The most important question in this whole area is the simplest: how long does access survive a failed payment?</p>
+          <p>Zero days protects revenue and punishes customers whose card simply expired. Keeping access until the final retry is generous, and carries revenue risk. The right answer depends on what access costs to serve. Digital content costs almost nothing per extra day. A physical service, like a pickup or a visit, costs real money.</p>
+          <p>My default recommendation is to keep access through the retry window and revoke only after the final retry fails. Failures should also be isolated: a failed charge for an add-on shouldn’t block the core subscription it’s attached to.</p>
+          <p>Whatever the answer, it should be written down: how long the grace period lasts, what the customer sees during it, what restores access, and who gets notified. Otherwise the grace period is whatever the sync schedule happens to produce.</p>
+        </section>
+
+        <section class="post-section">
+          <h2>Tags are eventually consistent</h2>
+          <p>The cheapest way to connect billing to access is a tag: when a billing event fires, write a tag or field on the customer record, and have the downstream system read it. It’s simple, and it often works. It’s also eventually consistent. There’s lag between the event and the tag, edge events can leave tags behind, and over time tags drift from reality.</p>
+          <p>That’s acceptable for benefits: members-only pricing, a discount at the next purchase, early access to a product drop. A few minutes of lag costs nothing.</p>
+          <p>It’s not acceptable for access control: logging into an app, eligibility for a service that costs money to deliver, or a customer who just paid and expects to get in now. Those need a source of truth that’s checked at the moment of use.</p>
+          <p>Deciding which kind each requirement is, benefit or access, is worth doing before the demo. It changes the architecture.</p>
+        </section>
+
+        <section class="post-section">
+          <h2>What I ask in discovery</h2>
+          <ul class="post-list">
+            <li>Which system is the source of truth for “is this customer entitled right now”?</li>
+            <li>What happens to access during a failed payment, and for how long?</li>
+            <li>What restores access after a payment recovers?</li>
+            <li>Can a customer hold two entitlements at once, through an upgrade or an add-on? Which one wins?</li>
+            <li>When does access start relative to the first charge?</li>
+            <li>Who builds and maintains the sync, and what happens when a webhook is missed? Is there a repair path?</li>
+          </ul>
+          <p>Most of these questions have no single right answer. The wrong answer is not having one.</p>
+        </section>
+
+      </div>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-block">
+          <p class="sidebar-label">About this post</p>
+          <p class="sidebar-text">Drawn from pre-sales work on memberships, connected hardware, and coaching programs where billing and access live in different systems.</p>
+        </div>
+        <div class="sidebar-block">
+          <p class="sidebar-label">Filed under</p>
+          <p class="sidebar-tag">Billing &amp; payments architecture</p>
+        </div>
+        <div class="sidebar-block">
+          <p class="sidebar-label">Read time</p>
+          <p class="sidebar-text">7 min</p>
+        </div>
+        <div class="sidebar-block">
+          <p class="sidebar-label">Related reading</p>
+          <a href={`${base}writing/subscription-harder`} class="sidebar-link">Why subscription commerce is harder than it looks →</a>
+          <a href={`${base}writing/se-role`} class="sidebar-link">The SE role nobody describes accurately in a job posting →</a>
+        </div>
+      </aside>
+
+    </div>
+
+  </article>
+
+  <div class="post-footer">
+    <a href={`${base}writing`} class="post-footer__back">← All writing</a>
+    <a href={`mailto:${EMAIL}`} class="post-footer__cta">Email me for a heads-up when new posts go up →</a>
+  </div>
+
+</BaseLayout>
+
+<style>
+  .post { position: relative; z-index: 1; }
+
+  .post-header {
+    padding: 9rem 3rem 4rem;
+    border-bottom: 1px solid var(--border);
+    max-width: 720px;
+  }
+  .post-header__meta {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .post-topic { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .post-length { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .post-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-mid); }
+
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .post-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .post-body {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 5rem;
+    padding: 4rem 3rem;
+    align-items: start;
+  }
+
+  .post-content { display: flex; flex-direction: column; gap: 2.5rem; max-width: 640px; }
+
+  .post-section { display: flex; flex-direction: column; gap: 1rem; }
+  .post-section h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+  }
+  .post-section p {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--text-secondary);
+  }
+  .post-section p em { font-style: italic; color: var(--text-primary); }
+  .post-section p strong { font-weight: 500; color: var(--text-primary); }
+
+  .post-list { list-style: none; display: flex; flex-direction: column; border: 1px solid var(--border); }
+  .post-list li {
+    position: relative;
+    padding: 0.9rem 1.25rem 0.9rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .post-list li:last-child { border-bottom: none; }
+  .post-list li::before { content: '—'; position: absolute; left: 1.25rem; color: var(--accent); }
+
+  .pull-quote {
+    border-left: 2px solid var(--accent);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0.5rem 0;
+  }
+
+  .post-sidebar {
+    position: sticky;
+    top: 7rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+  }
+  .sidebar-block {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .sidebar-block:last-child { border-bottom: none; }
+  .sidebar-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .sidebar-text { font-size: 0.8rem; line-height: 1.6; color: var(--text-secondary); }
+  .sidebar-tag { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .sidebar-link { font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); transition: color 0.2s; }
+  .sidebar-link:hover { color: var(--accent); }
+
+  .post-footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .post-footer__back,
+  .post-footer__cta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    transition: color 0.2s;
+  }
+  .post-footer__back:hover,
+  .post-footer__cta:hover { color: var(--accent); }
+
+  /* Mobile (375px) */
+  @media (max-width: 900px) {
+    .post-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post-sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .post-header { padding: 7rem 1.25rem 2.5rem; }
+    .post-body { padding: 2.5rem 1.25rem; }
+    .post-footer { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.25rem; }
+  }
+</style>
